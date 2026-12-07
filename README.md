@@ -190,18 +190,6 @@ Na raiz do repositório:
 
 ---
 
-## Documentação Pública do Repositório
-
-- [`docs/index.html`](docs/index.html) *(PT-BR / EN)* — Landing page promocional pronta para GitHub Pages (`/docs`) com jornadas animadas, simulador dos 13 filtros retrô e estúdio dos 30 temas.
-- [`APRESENTACAO.md`](APRESENTACAO.md) *(🇧🇷)* · [`docs/en/PRESENTATION.md`](docs/en/PRESENTATION.md) *(🇺🇸)* — Apresentação viva do produto, funcionalidades e guia detalhado.
-- [`CHANGELOG.md`](CHANGELOG.md) *(🇧🇷)* · [`docs/en/CHANGELOG.md`](docs/en/CHANGELOG.md) *(🇺🇸)* — Histórico de releases versão a versão.
-- [`DESIGN.md`](DESIGN.md) *(🇧🇷)* · [`docs/en/DESIGN.md`](docs/en/DESIGN.md) *(🇺🇸)* — Sistema visual retrô multi-temas (**30 temas**) e tokens normativos.
-- [`AGENTS.md`](AGENTS.md) — Regras obrigatórias de engenharia, UX de TV, qualidade SonarQube e processo de release.
-
----
-
----
-
 ## 🇺🇸 English
 
 # ArchiveStream — Android TV / Google TV
@@ -381,16 +369,6 @@ From the repository root:
 .\gradlew.bat assembleDebug
 .\gradlew.bat exportVersionedApk   # Outputs to releases/apks/ (ignored by Git)
 ```
-
----
-
-## Public Repository Documentation
-
-- [`docs/index.html`](docs/index.html) *(PT-BR / EN)* — Promotional landing page ready for GitHub Pages (`/docs`) with animated user journeys, 13-filter retro player simulator, and 30-theme studio.
-- [`docs/en/PRESENTATION.md`](docs/en/PRESENTATION.md) *(🇺🇸)* · [`APRESENTACAO.md`](APRESENTACAO.md) *(🇧🇷)* — Living product presentation, features, and detailed guide.
-- [`docs/en/CHANGELOG.md`](docs/en/CHANGELOG.md) *(🇺🇸)* · [`CHANGELOG.md`](CHANGELOG.md) *(🇧🇷)* — Release history and version-by-version changes.
-- [`docs/en/DESIGN.md`](docs/en/DESIGN.md) *(🇺🇸)* · [`DESIGN.md`](DESIGN.md) *(🇧🇷)* — Multi-theme retro Design System (**30 themes**) and normative tokens.
-- [`AGENTS.md`](AGENTS.md) — Engineering, Android TV UX, SonarQube complexity, and release process guidelines *(PT-BR)*.
 
 ---
 

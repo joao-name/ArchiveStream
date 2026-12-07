@@ -180,16 +180,6 @@ Na raiz do repositório:
 
 ---
 
-## Documentação Pública do Repositório
-
-- [`docs/index.html`](docs/index.html) *(PT-BR / EN)* — Landing page promocional pronta para GitHub Pages (`/docs`) com jornadas animadas, simulador dos 13 filtros retrô e estúdio dos 30 temas.
-- [`APRESENTACAO.md`](APRESENTACAO.md) *(🇧🇷)* · [`docs/en/PRESENTATION.md`](docs/en/PRESENTATION.md) *(🇺🇸)* — Apresentação viva do produto, funcionalidades e guia detalhado.
-- [`CHANGELOG.md`](CHANGELOG.md) *(🇧🇷)* · [`docs/en/CHANGELOG.md`](docs/en/CHANGELOG.md) *(🇺🇸)* — Histórico de releases versão a versão.
-- [`DESIGN.md`](DESIGN.md) *(🇧🇷)* · [`docs/en/DESIGN.md`](docs/en/DESIGN.md) *(🇺🇸)* — Sistema visual retrô multi-temas (**30 temas**) e tokens normativos.
-- [`AGENTS.md`](AGENTS.md) — Regras obrigatórias de engenharia, UX de TV, qualidade SonarQube e processo de release.
-
----
-
 ## Licença
 
 Distribuído sob a [Licença MIT](LICENSE).

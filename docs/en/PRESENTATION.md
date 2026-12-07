@@ -23,7 +23,7 @@ Stepping into this catalog feels like wandering through a vast cultural warehous
 - A single item often mixes incompatible legacy files (`OGV`, `AVI`, `MPEG2`) with TV-playable streams (`MP4/H.264`, `MKV`, `WebM`) and external subtitles (`.srt`/`.vtt`).
 - Browsing long collections, multi-episode series, and `@username` curator libraries takes dozens of clicks.
 
-**ArchiveStream’s mission:** open the audiovisual shelves of this living library right inside your living room — helping you wander, rummage for hidden gems, and press **OK** to play the best compatible `MP4` stream with `CC` subtitles, surrounded by optional classic set-top box nostalgia.
+**ArchiveStream’s mission:** open the audiovisual shelves of this living library right inside your living room — helping you wander, rummage for hidden gems, and press **OK** to watch with `CC` subtitles, surrounded by optional classic set-top box nostalgia.
 
 ---
 
@@ -35,8 +35,7 @@ To make this journey through preserved media feel even more inviting, the interf
 flowchart LR
     A["Customizable Home Screen"] --> B["Collections, @user Profiles & Filtered Search"]
     B --> C["Details & Episode / Track List"]
-    C --> D["Automatic Video & Subtitle Selection"]
-    D --> E["Video & Audio Player (Subtitles + Up Next + CRT)"]
+    C --> E["Video & Audio Player (Subtitles + Up Next + CRT)"]
     E --> F["History & Continue Watching"]
 ```
 
@@ -61,7 +60,7 @@ flowchart LR
 - **Grid & List views in Collections, Public Profiles & Quick Play:** bidirectional browsing through parent collections (`Part of:`), sub-collections, an item’s multiple collections, **direct search by creator**, and **user profiles (`@username`) with 3 tabs (`Uploads` · `Collections` · `Public Favorites`)**. List view’s side preview starts playback immediately (**`Watch`** or `PLAY` key), and multi-video items highlight the **`IN PROGRESS`** episode on Details.
 
 ### Retro Cable TV Player with Subtitles, Playlist & CRT Filter
-- **Automatic best video & subtitle sorting:** automatically picks the most TV-compatible `MP4/H.264` (`720p`/`1080p`) or `MKV`/`WebM` file, blocks incompatible legacy formats with a friendly notice, and makes `.vtt`/`.srt` subtitles available under the **`CC`** button (off by default and sorted by your TV’s system language).
+- **Built-in subtitles (`CC`):** makes `.vtt`/`.srt` tracks available under the **`CC`** button (off by default and sorted by your TV’s system language).
 - **90s/2000s set-top box control bar:** clean horizontal OSD bar adapting to all **30 themes**, organized with **file info on top**, a **progress bar in the middle** for seeking with left/right arrows, and **subtle bottom controls** (**Play/Pause**, **`CC`** subtitles, expandable **`+ Synopsis`**, compact **Playlist** counter `02/12`, and **CRT filter menu**), plus an optional clock tab.
 - **Discreet `PAUSE` badge:** when paused with the control bar hidden, displays only a crisp `PAUSE` badge in the top-right corner.
 - **In-player Playlist & Sequential Playback (`Up Next`):** open the side **Playlist** drawer directly inside the video player to jump between items in the current list (Home sections, Collections, Favorites, Search, or multi-video episodes) and toggle **`Up Next`** both in the player and in **Settings → General**.
@@ -70,7 +69,7 @@ flowchart LR
 
 ### Hybrid Favorites, RSS Channels & Phone Web Remote
 - **Local + Public (`@username`) Favorites:** save videos and collections locally on your TV while simultaneously browsing your public Internet Archive account favorites.
-- **Media RSS Channels:** import any Internet Archive collection or RSS feed in 1 click from suggestions or by entering a link; opening any item from an RSS channel automatically picks the best playable video and subtitles.
+- **Media RSS Channels:** import any Internet Archive collection or RSS feed in 1 click from suggestions or by entering a link; opening any item from an RSS channel loads the item details and files directly into the player.
 - **Phone Web Remote Control & `.json` Backup:** turn any phone on the same Wi-Fi network into a retro browser-based remote (no app install needed), with colors and language automatically synced to the TV and an **`OPTIONS`** button to send searches, `archive.org` links, RSS feeds, `@username`, and export or import backups (**Merge** or **Replace all**).
 
 ### Nostalgic Atmosphere & Multi-Theme System (30 Themes)
@@ -136,7 +135,7 @@ Two types of favorites work side by side under the **Favorites** tab:
      - `collection=IDENTIFIER` — fetches the latest items in a collection (e.g., `https://archive.org/services/collection-rss.php?collection=classic_cartoons&mediatype=movies`).
      - `mediatype=movies` (or `audio` / `etree`) — **always recommended** so the channel only returns TV-playable items.
      - `query=QUERY` — accepts Internet Archive Advanced Search queries to build custom channels by subject, decade, or creator (e.g., `https://archive.org/services/collection-rss.php?mediatype=movies&query=subject%3A%22sci-fi%22+AND+year%3A%5B1950+TO+1969%5D`).
-   - Opening any item from an RSS channel automatically fetches the best playable video and available subtitles.
+   - Opening any item from an RSS channel loads item metadata to make the video and subtitles available in the player.
 
 ### 5.4. Appearance, CRT Filter, Phone Remote & About Tab
 
@@ -154,7 +153,7 @@ Two types of favorites work side by side under the **Favorites** tab:
 | Differentiator | Why it matters on TV |
 | :--- | :--- |
 | **100% Remote Control (10-Foot UI)** | Built natively for Android TV with readable living-room typography, safe overscan margins, and predictable D-Pad focus everywhere. |
-| **Effortless Playback** | Automatically picks the best playable `MP4` or compatible video file and orders subtitles by your system language under **`CC`**, hiding archive format complexity. |
+| **Effortless Playback & `CC` Subtitles** | Opens videos straight on your TV and orders subtitles by your system language under **`CC`**, without manual file handling. |
 | **Retro & CRT Filters Without Stutter** | Vintage CRT tube, VHS, and pixel-perfect scanline filters with negligible overhead, keeping playback smooth even on entry-level TV boxes. |
 | **Signature Visual Identity (30 Themes)** | Far beyond a generic dark mode: every theme transforms colors, 3D bevels, corner geometry, firmware badge, and typography. |
 | **Serverless & Total Privacy** | Connects straight to the Internet Archive’s public APIs — no backend, no password logins, no ads, and no tracking. |

@@ -20,8 +20,8 @@ Aplicativo nativo para **Android TV e Google TV** desenvolvido em Kotlin com **J
 
 - **Versão Atual:** `v6.0.0` (`versionCode 62`) · **Licença:** [MIT](LICENSE)
 - **Código-Fonte & Releases:** [`github.com/joao-name/ArchiveStream`](https://github.com/joao-name/ArchiveStream) · [Últimas Releases](https://github.com/joao-name/ArchiveStream/releases/latest)
-- **Página do Projeto:** [`joao-name.github.io/ArchiveStream`](https://joao-name.github.io/ArchiveStream/) *(com jornadas animadas, simulador dos 13 filtros CRT e estúdio dos 30 temas)*
-- **Atualizações e Informações no App:** acesse **Configurações → Sobre** na TV para conferir a versão instalada, escanear os QR Codes do repositório e de doação ao Internet Archive e verificar novas versões no GitHub Releases sob demanda.
+- **Página do Projeto:** [`joao-name.github.io/ArchiveStream`](https://joao-name.github.io/ArchiveStream/)
+- **Atualizações e Informações no App:** acesse **Configurações → Sobre** na TV para conferir a versão instalada, escanear o QR Code do repositório e verificar novas versões no GitHub Releases sob demanda.
 - **Projeto Pessoal para a Comunidade:** este é um projeto pessoal aberto para compartilhar com a comunidade. **Qualquer feedback, relato de bug, sugestão ou contribuição (Pull Request) é muito bem-vindo** — fique à vontade para abrir uma Issue no GitHub.
 
 > [!IMPORTANT]
@@ -36,18 +36,15 @@ Aplicativo nativo para **Android TV e Google TV** desenvolvido em Kotlin com **J
 ## Principais Funcionalidades (`v6.0.0`)
 
 - **Tela Inicial Personalizável:**
-  - **Destaque superior** sincronizado à seleção das seções com *debounce* de `120 ms`, exibindo coleção, ano, sinopse sanitizada e imagem de capa em cor original.
-  - **14 Seções Curadas:** `vhsvault`, `dvdtray`, `musictelevision`, `anime`, `saturdaymorningcartoons`, `classic_tv_1990s`, `classic_tv_1980s`, `vhskids`, `anime_miscellaneous`, `vhsmovies`, `musicvideobin`, `additional_collections_video`, `classic_cartoons` e `etree` com paginação incremental, visibilidade/ordem configurável e capas tipográficas de fallback (`TypographicVaultCover`).
-  - **Continuar Assistindo, Coleções Fixadas & Canais Media RSS:** retomada por timestamp salvo localmente, coleções favoritas fixadas e feeds RSS adicionados aparecem como seções no Início.
-- **Seleção Inteligente de Vídeo e Legendas (`StreamSelector`):**
-  - Resolve automaticamente a heterogeneidade do Internet Archive priorizando derivados `MP4 / H.264` (`720p`/`1080p`) → `MKV / WebM` → fallback seguro de codecs suportados pelo Media3, bloqueando formatos legados incompatíveis (`OGV`, `AVI/Cinepak`, `MPEG2` bruto) com aviso amigável.
-  - Inicia a reprodução com **legendas desativadas por padrão**, ordenando as faixas `.vtt`/`.srt` disponíveis no botão **`CC`** do player de acordo com o idioma ativo.
-- **Player Nativo `Media3` com Estética Retrô:**
-  - Barra retrô adaptável aos **30 temas**, barra de progresso para avançar e voltar no vídeo pelo controle remoto, seletor `CC` de legendas, **Playlist** lateral, reprodução em sequência (**A seguir**), relógio opcional, player de áudio multi-faixa e **13 modos de filtro retrô e CRT** (incluindo 3 presets leves de scanlines pixel-perfect e **3 níveis de intensidade**: *Sutil*, *Normal*, *Forte*) com prévia ao vivo.
+  - **Destaque superior** sincronizado à seleção das seções, exibindo coleção, ano, sinopse e imagem de capa em cor original.
+  - **14 Seções Curadas:** `vhsvault`, `dvdtray`, `musictelevision`, `anime`, `saturdaymorningcartoons`, `classic_tv_1990s`, `classic_tv_1980s`, `vhskids`, `anime_miscellaneous`, `vhsmovies`, `musicvideobin`, `additional_collections_video`, `classic_cartoons` e `etree` com visibilidade/ordem configurável e capas tipográficas automáticas quando não há imagem.
+  - **Continuar Assistindo, Coleções Fixadas & Canais Media RSS:** retomada do ponto onde você parou, coleções favoritas fixadas e feeds RSS adicionados aparecem como seções no Início.
+- **Player com Estética Retrô:**
+  - Barra retrô adaptável aos **30 temas**, barra de progresso para avançar e voltar no vídeo pelo controle remoto, seletor `CC` de legendas (desativadas por padrão), **Playlist** lateral, reprodução em sequência (**A seguir**), relógio opcional, player de áudio multi-faixa e **13 modos de filtro retrô e CRT** (incluindo 3 presets leves de scanlines e **3 níveis de intensidade**: *Sutil*, *Normal*, *Forte*) com prévia ao vivo.
 - **Busca, Coleções e Perfis `@username`:**
-  - Busca textual paginada por mídias ou coleções, **filtros rápidos por assunto, autor e coleção**, filtros por tipo/idioma/período, visão em Grade ou Lista, navegação por sub-coleções e abertura direta de URLs/identificadores do `archive.org`.
-- **Favoritos Híbridos, 30 Temas Retrô, Controle Remoto Web & Aba Sobre:**
-  - Favoritos locais editáveis na TV (**Room**) combinados à leitura pública de `fav-{username}` (zero uso de senhas ou `xauthn`), **30 temas em 4 famílias** (incluindo **4 temas claros**), tela de abertura adaptada ao tema, **Controle Remoto Web (`ARCHIVESTREAM IR`)** via Wi-Fi com QR Code e backup/restauração `.json`, além da aba **Sobre** com verificação de atualizações no GitHub Releases.
+  - Busca textual por mídias ou coleções, **filtros rápidos por assunto, autor e coleção**, filtros por tipo/idioma/período, visão em Grade ou Lista, navegação por sub-coleções e abertura direta de URLs/identificadores do `archive.org`.
+- **Favoritos, 30 Temas Retrô, Controle pelo Celular & Aba Sobre:**
+  - Favoritos salvos na TV combinados aos favoritos públicos de `fav-{username}` (sem uso de senhas), **30 temas em 4 famílias** (incluindo **4 temas claros**), tela de abertura adaptada ao tema, **Controle pelo Celular (`ARCHIVESTREAM IR`)** via Wi-Fi com QR Code e backup/restauração `.json`, além da aba **Sobre** com versão instalada, QR Code do repositório e verificação de atualizações no GitHub Releases.
 - **Internacionalização Automática (`EN` padrão + `PT-BR`/`PT-PT` + Seletor Manual):**
   - **Inglês** como idioma padrão global (`res/values/`) e **Português** (`res/values-pt/`) ativado automaticamente quando o sistema da Android TV estiver configurado em `pt-BR` ou `pt-PT`, além de seletor instantâneo **Idioma do Aplicativo** (`Idioma do sistema`, `English`, `Português`) em **Configurações → Geral**.
 
@@ -113,7 +110,7 @@ Os **Canais Media RSS** permitem transformar qualquer coleção, busca avançada
      - `collection=IDENTIFICADOR` — traz os itens mais recentes de uma coleção (ex.: `https://archive.org/services/collection-rss.php?collection=classic_cartoons&mediatype=movies`).
      - `mediatype=movies` (ou `audio` / `etree`) — **recomendado incluir sempre**, garantindo que o canal traga apenas vídeos ou áudios reproduzíveis na TV.
      - `query=CONSULTA` — aceita consultas da Busca Avançada do Internet Archive para criar canais temáticos por assunto, década ou autor (ex.: `https://archive.org/services/collection-rss.php?mediatype=movies&query=subject%3A%22sci-fi%22+AND+year%3A%5B1950+TO+1969%5D`).
-   - Ao abrir qualquer item de um canal RSS, o ArchiveStream consulta os metadados do item (`StreamSelector`) e escolhe automaticamente o melhor vídeo compatível e as legendas disponíveis.
+   - Ao abrir qualquer item de um canal RSS, o ArchiveStream carrega os metadados do item para disponibilizar o vídeo e as legendas no player.
 
 ### 4. Aparência, Filtros CRT, Controle pelo Celular & Backup `.json`
 
@@ -129,10 +126,8 @@ Para manter total transparência com a comunidade open-source, **o ArchiveStream
 
 - **IDE e Ambiente Agêntico:** **Google Antigravity** IDE.
 - **Modelos Utilizados:** modelos **Google Gemini** aplicados em planejamento de arquitetura, implementação Kotlin / Jetpack Compose for TV, shaders OpenGL ES retrô, testes unitários automatizados, localização EN/PT-BR, landing page e documentação.
-- **Escopo & Métricas do Desenvolvimento (Pré-Abertura):** construído de forma iterativa entre 25 de novembro e 7 de dezembro de 2026 ao longo de **111+ commits de desenvolvimento** e **62 iterações internas de build**, totalizando **83+ arquivos Kotlin (~24.000+ linhas)**, **26+ arquivos de testes unitários (~3.300+ linhas)**, interface web de controle remoto embutida e landing page interativa em `/docs`.
-- **Papel Humano vs. Papel da IA:** toda a visão de produto, curadoria das coleções do Internet Archive, direção estética dos 30 temas, decisões de ergonomia para TV a 3 metros, testes reais em Android TV / TV Box e revisão de cada entrega foram conduzidos por `@joao-name`; a IA atuou acelerando implementação, refatoração, testes, tradução e documentação.
-- **Sobre Tokens e Gastos:** os contadores exatos acumulados de tokens e faturamento não ficam registrados no repositório Git (portanto não são estimados artificialmente aqui), mas o desenvolvimento de um projeto desse porte ao longo de mais de 110 iterações envolveu uso extensivo de múltiplas sessões e grande volume de tokens.
-- **Workflows & Guardrails de Qualidade:** refinamento visual apoiado pelas skills **Impeccable** e **Unslop**, além de auditoria contínua de Complexidade Cognitiva **SonarQube** (`<= 15`, alvo `<= 12`) e aninhamento (`<= 2`).
+- **Escopo & Métricas do Desenvolvimento (Pré-Abertura):** construído de forma iterativa ao longo de **111+ commits de desenvolvimento** e **62 iterações internas de build**, totalizando **83+ arquivos Kotlin (~24.000+ linhas)**, **26+ arquivos de testes unitários (~3.300+ linhas)**, interface web de controle remoto embutida e landing page interativa em `/docs`.
+- **Papel Humano vs. Papel da IA:** toda a visão de produto, curadoria das coleções do Internet Archive, direção estética dos 30 temas, testes reais em Android TV / TV Box e revisão de cada entrega foram conduzidos por `@joao-name`; a IA atuou acelerando implementação, refatoração, testes, tradução e documentação.
 
 ---
 
@@ -219,8 +214,8 @@ Native **Android TV and Google TV** app built in Kotlin with **Jetpack Compose f
 
 - **Current Version:** `v6.0.0` (`versionCode 62`) · **License:** [MIT](LICENSE)
 - **Source Code & Releases:** [`github.com/joao-name/ArchiveStream`](https://github.com/joao-name/ArchiveStream) · [Latest Releases](https://github.com/joao-name/ArchiveStream/releases/latest)
-- **Project Landing Page:** [`joao-name.github.io/ArchiveStream`](https://joao-name.github.io/ArchiveStream/) *(with animated user journeys, 13-filter CRT player simulator, and 30-theme studio)*
-- **In-App Updates & Info:** open **Settings → About** on your TV to check the installed build, scan QR codes for GitHub Releases or Internet Archive donations, and run an on-demand check against GitHub Releases.
+- **Project Landing Page:** [`joao-name.github.io/ArchiveStream`](https://joao-name.github.io/ArchiveStream/)
+- **In-App Updates & Info:** open **Settings → About** on your TV to check the installed build, scan the repository QR code, and run an on-demand check against GitHub Releases.
 - **Personal Community Project:** this is a personal open-source project built to share with the community. **Any feedback, bug report, suggestion, or pull request is very welcome** — feel free to open an Issue or Discussion on GitHub.
 
 > [!IMPORTANT]
@@ -235,18 +230,15 @@ Native **Android TV and Google TV** app built in Kotlin with **Jetpack Compose f
 ## Key Features (`v6.0.0`)
 
 - **Customizable Home Screen:**
-  - **Top spotlight** synced to section focus with a `120 ms` debounce, displaying collection, year, sanitized synopsis, and full-color cover art.
-  - **14 Curated Sections:** `vhsvault`, `dvdtray`, `musictelevision`, `anime`, `saturdaymorningcartoons`, `classic_tv_1990s`, `classic_tv_1980s`, `vhskids`, `anime_miscellaneous`, `vhsmovies`, `musicvideobin`, `additional_collections_video`, `classic_cartoons`, and `etree` with incremental pagination, toggleable visibility/custom ordering, and typographic fallback covers (`TypographicVaultCover`).
-  - **Continue Watching, Pinned Collections & Media RSS Channels:** local timestamp resume, pinned favorite collections, and imported RSS feeds appear as sections on Home.
-- **Smart Video & Subtitle Selection (`StreamSelector`):**
-  - Automatically handles Internet Archive file heterogeneity by prioritizing `MP4 / H.264` (`720p`/`1080p`) derivatives → `MKV / WebM` → safe Media3-supported fallbacks, blocking incompatible legacy formats (`OGV`, `AVI/Cinepak`, raw `MPEG2`) with a friendly notice.
-  - Starts playback with **subtitles off by default**, sorting available `.vtt`/`.srt` tracks in the player’s **`CC`** selector according to the active language.
-- **Native `Media3` Player with Retro Aesthetics:**
-  - Retro OSD bar adapting to **30 themes**, progress bar for D-Pad seeking, **`CC`** subtitle picker, side **Playlist** drawer, sequential playback (**Up Next**), optional clock tab, multi-track audio player, and **13 retro & CRT filter modes** (including 3 lightweight pixel-perfect scanline presets and **3 intensity levels**: *Subtle*, *Normal*, *Strong*) with live preview.
+  - **Top spotlight** synced to section focus, displaying collection, year, synopsis, and full-color cover art.
+  - **14 Curated Sections:** `vhsvault`, `dvdtray`, `musictelevision`, `anime`, `saturdaymorningcartoons`, `classic_tv_1990s`, `classic_tv_1980s`, `vhskids`, `anime_miscellaneous`, `vhsmovies`, `musicvideobin`, `additional_collections_video`, `classic_cartoons`, and `etree` with toggleable visibility/custom ordering and automatic typographic fallback covers.
+  - **Continue Watching, Pinned Collections & Media RSS Channels:** local resume where you left off, pinned favorite collections, and imported RSS feeds appear as sections on Home.
+- **Player with Retro Aesthetics:**
+  - Retro OSD bar adapting to **30 themes**, progress bar for D-Pad seeking, **`CC`** subtitle picker (off by default), side **Playlist** drawer, sequential playback (**Up Next**), optional clock tab, multi-track audio player, and **13 retro & CRT filter modes** (including 3 lightweight scanline presets and **3 intensity levels**: *Subtle*, *Normal*, *Strong*) with live preview.
 - **Search, Collections & `@username` Profiles:**
-  - Paginated search for media or collections, **quick filters by subject, creator, and collection**, type/language/era filters, Grid or List view, sub-collection browsing, and direct opening of `archive.org` links and handles.
-- **Passwordless Hybrid Favorites, 30 Retro Themes, Web Remote & About Tab:**
-  - Local favorites editable on TV (**Room**) combined with read-only public `fav-{username}` browsing (zero passwords or `xauthn`), **30 themes across 4 families** (including **4 light themes**), theme-adaptive splash screen, a **Phone Web Remote Control (`ARCHIVESTREAM IR`)** over Wi-Fi via QR Code with `.json` backup/restore, and an **About** tab with on-demand GitHub Releases update checking.
+  - Text search for media or collections, **quick filters by subject, creator, and collection**, type/language/era filters, Grid or List view, sub-collection browsing, and direct opening of `archive.org` links and handles.
+- **Favorites, 30 Retro Themes, Phone Remote Control & About Tab:**
+  - Favorites saved on TV combined with read-only public `fav-{username}` browsing (no passwords required), **30 themes across 4 families** (including **4 light themes**), theme-adaptive splash screen, a **Phone Remote Control (`ARCHIVESTREAM IR`)** over Wi-Fi via QR Code with `.json` backup/restore, and an **About** tab showing the installed version, repository QR Code, and on-demand GitHub Releases update checking.
 - **Internationalization (`EN` Default + Auto `PT-BR`/`PT-PT` + In-App Selector):**
   - **English** as the global default (`res/values/`) and **Portuguese** (`res/values-pt/`) enabled automatically when the Android TV system language is set to `pt-BR` or `pt-PT`, plus an instant **App Language** selector (`System default`, `English`, `Português`) under **Settings → General**.
 
@@ -312,13 +304,13 @@ Two types of favorites appear side by side under the **Favorites** tab:
      - `collection=IDENTIFIER` — fetches the latest items in a collection (e.g., `https://archive.org/services/collection-rss.php?collection=classic_cartoons&mediatype=movies`).
      - `mediatype=movies` (or `audio` / `etree`) — **always recommended** so the channel only returns TV-playable items.
      - `query=QUERY` — accepts Internet Archive Advanced Search queries to build custom channels by subject, decade, or creator (e.g., `https://archive.org/services/collection-rss.php?mediatype=movies&query=subject%3A%22sci-fi%22+AND+year%3A%5B1950+TO+1969%5D`).
-   - Opening any item from an RSS channel automatically queries item metadata (`StreamSelector`) to pick the best playable video and subtitles.
+   - Opening any item from an RSS channel loads item metadata to make the video and subtitles available in the player.
 
 ### 4. Appearance, CRT Filters, Phone Remote & `.json` Backup
 
 **Settings** provides **5 remote-friendly tabs** (**General**, **Home Screen**, **Appearance & Themes**, **Remote Control**, **About**):
 - **Appearance & Themes:** choose among **30 themes** (including **4 light themes** and monospace CRT/Teletext styles), **Splash Screen Style** (`Theme-adaptive` or `Official Brand`, with **`Preview Splash`**), **13 Retro / Scanline Filter modes** with live **SMPTE preview**, **3 intensity levels**, **`Advanced visual effects (Experimental)`** GPU shader toggle, **Retro Volume Indicator (Green OSD)**, and **Clock in Player OSD Banner**.
-- **Phone Web Remote (`ARCHIVESTREAM IR`):** enable the local Wi-Fi server under **Settings → Remote Control**, scan the **QR Code** with your phone, and use your mobile browser (no app install required) to control D-Pad/media/volume, send search text or `archive.org` links/RSS feeds/usernames, and export or import `.json` backups (**Merge** or **Replace all**).
+- **Phone Remote Control (`ARCHIVESTREAM IR`):** enable the local Wi-Fi server under **Settings → Remote Control**, scan the **QR Code** with your phone, and use your mobile browser (no app install required) to control D-Pad/media/volume, send search text or `archive.org` links/RSS feeds/usernames, and export or import `.json` backups (**Merge** or **Replace all**).
 
 ---
 
@@ -328,10 +320,8 @@ In the interest of full openness with the open-source community, **ArchiveStream
 
 - **IDE & Agentic Environment:** **Google Antigravity** IDE.
 - **AI Models:** **Google Gemini** models used across architecture planning, Kotlin / Jetpack Compose for TV implementation, OpenGL ES retro shaders, automated unit testing, bilingual EN/PT-BR localization, landing page authoring, and documentation.
-- **Development Metrics (Pre-Public Audit):** built iteratively from November 25 to December 7, 2026 across **111+ development commits** and **62 internal build iterations**, resulting in **83+ Kotlin source files (~24,000+ lines)**, **26+ unit test files (~3,300+ lines)**, an embedded web remote UI, and the interactive `/docs` landing page.
-- **Human Direction vs. AI Execution:** all product vision, Internet Archive collection curation, 30-theme aesthetic direction, 10-foot TV UX decisions, real-device Android TV / TV Box testing, and code/design reviews were led by `@joao-name`; AI acted as the coding, refactoring, localization, and documentation accelerator.
-- **Token Usage & Cost Note:** exact cumulative token counts and billing figures are not stored in the repository and therefore are not fabricated here, though building a codebase of this scope over 110+ iterations involved substantial multi-session AI token consumption.
-- **Workflows & Quality Guardrails:** UI polish and visual auditing guided by **Impeccable** and **Unslop**, alongside strict **SonarQube** Cognitive Complexity (`<= 15`, target `<= 12`) and nesting (`<= 2`) checks.
+- **Development Metrics (Pre-Public Audit):** built iteratively across **111+ development commits** and **62 internal build iterations**, resulting in **83+ Kotlin source files (~24,000+ lines)**, **26+ unit test files (~3,300+ lines)**, an embedded web remote UI, and the interactive `/docs` landing page.
+- **Human Direction vs. AI Execution:** all product vision, Internet Archive collection curation, 30-theme aesthetic direction, real-device Android TV / TV Box testing, and code/design reviews were led by `@joao-name`; AI acted as the coding, refactoring, localization, and documentation accelerator.
 
 ---
 

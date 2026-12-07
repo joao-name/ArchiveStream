@@ -23,7 +23,7 @@ Entrar nesse acervo é como caminhar por um grande depósito cultural, um bazar 
 - Um mesmo item frequentemente mistura formatos antigos incompatíveis (`OGV`, `AVI`, `MPEG2`) com versões reproduzíveis na TV (`MP4/H.264`, `MKV`, `WebM`) e legendas externas (`.srt`/`.vtt`).
 - Vasculhar coleções longas, séries com vários episódios e acervos de curadores (`@username`) exigia dezenas de cliques.
 
-**Missão do ArchiveStream:** abrir as estantes audiovisuais dessa biblioteca viva direto na sua sala — ajudando você a vasculhar, garimpar raridades e dar play no melhor `MP4` compatível com legendas `CC`, envolto na nostalgia opcional de um decodificador clássico de sala.
+**Missão do ArchiveStream:** abrir as estantes audiovisuais dessa biblioteca viva direto na sua sala — ajudando você a vasculhar, garimpar raridades e dar play com legendas `CC`, envolto na nostalgia opcional de um decodificador clássico de sala.
 
 ---
 
@@ -35,8 +35,7 @@ Para tornar essa viagem no tempo ainda mais acolhedora, a interface busca inspir
 flowchart LR
     A["Tela Inicial Personalizável"] --> B["Coleções, Perfis @user & Busca com Filtros"]
     B --> C["Detalhes & Lista de Episódios / Faixas"]
-    C --> D["Seleção Automática de Vídeo e Legendas"]
-    D --> E["Player de Vídeo e Áudio (Legendas + A Seguir + CRT)"]
+    C --> E["Player de Vídeo e Áudio (Legendas + A Seguir + CRT)"]
     E --> F["Histórico & Continuar Assistindo"]
 ```
 
@@ -61,7 +60,7 @@ flowchart LR
 - **Visão de Lista & Grade nas Coleções, Perfis Públicos e Play Rápido:** navegação entre coleções-pai (`Pertence a:`), sub-coleções, múltiplas coleções de um item, **busca direta por criador** e **perfis de usuário (`@username`) com 3 abas (`Uploads` · `Coleções` · `Favoritos Públicos`)**. Na visão em Lista, a prévia lateral oferece início imediato (botão **`Assistir`** ou tecla `PLAY`), e obras com vários vídeos destacam o episódio **`EM ANDAMENTO`** nos Detalhes.
 
 ### Player Retrô TV a Cabo com Legendas, Playlist e Filtro CRT
-- **Seleção automática do melhor vídeo e legendas:** escolhe automaticamente a versão `MP4/H.264` (`720p`/`1080p`) ou `MKV`/`WebM` mais compatível com a TV, bloqueia arquivos antigos incompatíveis com aviso claro e disponibiliza legendas `.vtt`/`.srt` no botão **`CC`** (desativadas por padrão e ordenadas pelo idioma do sistema).
+- **Legendas integradas (`CC`):** disponibiliza faixas `.vtt`/`.srt` no botão **`CC`** (desativadas por padrão e ordenadas pelo idioma do sistema).
 - **Barra de controles estilo decodificador anos 90/2000:** barra horizontal limpa que acompanha os **30 temas** do app, organizada com **informações do arquivo no topo**, **barra de progresso no meio** para avançar ou voltar no vídeo diretamente pelas setas do controle e **botões discretos na base** (**Play/Pause**, legendas **`CC`**, **`+ Sinopse`** flutuante, contador de **Playlist** `02/12` e **menu de filtro CRT**), além de relógio opcional no canto do player.
 - **Selo `PAUSE` discreto:** quando o vídeo fica pausado com a barra oculta, exibe apenas um selo `PAUSE` no canto superior direito.
 - **Playlist no Player e reprodução em sequência (`A seguir`):** abra a **Playlist** direto pelo player para trocar entre vídeos da lista atual (seções do Início, Coleções, Favoritos, Busca ou episódios do mesmo item) e ative ou desative a continuação automática (**A seguir**) tanto no player quanto em **Configurações → Geral**.
@@ -70,7 +69,7 @@ flowchart LR
 
 ### Favoritos Híbridos, Canais RSS & Controle pelo Celular
 - **Favoritos locais + públicos (`@username`):** salve vídeos e coleções na própria TV e acompanhe ao mesmo tempo os favoritos públicos da sua conta do Internet Archive.
-- **Canais Media RSS:** importe qualquer coleção ou lista RSS do Internet Archive com 1 clique pelas sugestões ou informando o link; ao abrir qualquer título de um canal RSS, o app busca automaticamente o melhor arquivo de vídeo e legendas.
+- **Canais Media RSS:** importe qualquer coleção ou lista RSS do Internet Archive com 1 clique pelas sugestões ou informando o link; ao abrir qualquer título de um canal RSS, o app carrega os detalhes e arquivos do item diretamente no player.
 - **Controle Remoto pelo Celular e Backup em `.json`:** transforme qualquer celular na mesma rede Wi-Fi em um controle remoto retrô pelo navegador (sem instalar nenhum app), com visual e idioma sincronizados aos da TV e botão **`OPÇÕES`** para enviar buscas, links do `archive.org`, canais RSS, `@username` e exportar ou importar seu backup (modos **Mesclar** ou **Substituir tudo**).
 
 ### Atmosfera Nostálgica & Sistema Multi-Temas (30 Temas)
@@ -136,7 +135,7 @@ Os **Canais Media RSS** permitem transformar qualquer coleção, busca avançada
      - `collection=IDENTIFICADOR` — traz os itens mais recentes de uma coleção (ex.: `https://archive.org/services/collection-rss.php?collection=classic_cartoons&mediatype=movies`).
      - `mediatype=movies` (ou `audio` / `etree`) — **recomendado incluir sempre**, garantindo que o canal traga apenas vídeos ou áudios reproduzíveis na TV.
      - `query=CONSULTA` — aceita consultas da Busca Avançada do Internet Archive para criar canais temáticos por assunto, década ou autor (ex.: `https://archive.org/services/collection-rss.php?mediatype=movies&query=subject%3A%22sci-fi%22+AND+year%3A%5B1950+TO+1969%5D`).
-   - Ao abrir qualquer item de um canal RSS, o ArchiveStream busca automaticamente o melhor vídeo compatível e as legendas disponíveis.
+   - Ao abrir qualquer item de um canal RSS, o ArchiveStream carrega os metadados do item para disponibilizar o vídeo e as legendas no player.
 
 ### 5.4. Aparência, Filtro CRT, Controle pelo Celular e Aba Sobre
 
@@ -154,7 +153,7 @@ Em **Configurações**, o menu é organizado em **5 abas** navegáveis pelo cont
 | Diferencial | Por que importa na TV |
 | :--- | :--- |
 | **100% Controle Remoto (Feito para ver do sofá a 3m)** | Construído nativamente para Android TV, com texto legível à distância, margens de segurança preservadas e foco previsível em todas as telas. |
-| **Play imediato sem dor de cabeça** | Escolhe automaticamente o melhor arquivo `MP4` ou compatível e organiza as legendas pelo idioma do sistema no botão **`CC`**, sem o usuário precisar entender formatos técnicos. |
+| **Play imediato com legendas `CC`** | Abre os vídeos direto na TV e organiza as legendas pelo idioma do sistema no botão **`CC`**, sem precisar lidar com arquivos externos manualmente. |
 | **Filtros retrô e CRT sem perda de fluidez** | Efeitos visuais de TV de tubo, VHS e scanlines pixel-perfect aplicados com leveza sobre o vídeo, mantendo reprodução estável mesmo em TV Boxes de entrada. |
 | **Identidade visual autoral (30 temas)** | Vai muito além de um "tema escuro genérico": cada tema muda paleta de cores, bordas em relevo, cantos, etiqueta retrô do tema e tipografia. |
 | **Sem servidor próprio e Privacidade Total** | Conecta direto ao acervo público do Internet Archive, sem login com senha, sem anúncios e sem rastreamento. |

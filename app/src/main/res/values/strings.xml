@@ -1,0 +1,718 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ArchiveStream</string>
+
+    <!-- Side Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_history">History</string>
+    <string name="nav_rss">RSS Channels</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home & Top Spotlight -->
+    <string name="home_stage_default_synopsis">Preserved public-domain film on the Internet Archive. Press OK to inspect details, subtitles, and start playback.</string>
+    <string name="home_stage_hint">Open details</string>
+    <string name="home_card_no_cover">ARCHIVE EDITION</string>
+    <string name="home_rail_error">Could not load this collection right now.</string>
+    <string name="home_offline_title">Cannot reach the Internet Archive</string>
+    <string name="home_offline_body">Check your TV network connection and try again.</string>
+    <string name="action_retry">Try again</string>
+
+    <!-- Curated Collections -->
+    <string name="rail_feature_films">Feature Films</string>
+    <string name="rail_classic_cartoons">Classic Cartoons</string>
+    <string name="rail_scifi_horror">Sci-Fi &amp; Horror</string>
+    <string name="rail_prelinger">Prelinger Archives</string>
+    <string name="rail_silent_films">Silent Films</string>
+
+    <string name="curated_vhsvault_title">The VHS Vault</string>
+    <string name="curated_vhsvault_badge">VHS VAULT</string>
+    <string name="curated_dvdtray_title">The DVD Tray</string>
+    <string name="curated_dvdtray_badge">DVD TRAY</string>
+    <string name="curated_musictelevision_title">It Was Once Music Television</string>
+    <string name="curated_musictelevision_badge">MUSIC TV</string>
+    <string name="curated_anime_title">Anime</string>
+    <string name="curated_anime_badge">ANIME</string>
+    <string name="curated_saturdaymorningcartoons_title">Saturday Morning Cartoons</string>
+    <string name="curated_saturdaymorningcartoons_badge">SAT · TOONS</string>
+    <string name="curated_classic_tv_1990s_title">Classic TV — 1990s</string>
+    <string name="curated_classic_tv_1990s_badge">TV · 90s</string>
+    <string name="curated_classic_tv_1980s_title">Classic TV — 1980s</string>
+    <string name="curated_classic_tv_1980s_badge">TV · 80s</string>
+    <string name="curated_vhskids_title">VHS Cartoons &amp; Kids</string>
+    <string name="curated_vhskids_badge">VHS · KIDS</string>
+    <string name="curated_anime_miscellaneous_title">Anime Miscellaneous</string>
+    <string name="curated_anime_miscellaneous_badge">ANIME · MISC</string>
+    <string name="curated_vhsmovies_title">VHS Movies</string>
+    <string name="curated_vhsmovies_badge">VHS · MOVIES</string>
+    <string name="curated_musicvideobin_title">Music Video Bin</string>
+    <string name="curated_musicvideobin_badge">MUSIC VIDEOS</string>
+    <string name="curated_additional_collections_video_title">Additional Collections (Video)</string>
+    <string name="curated_additional_collections_video_badge">VIDEO</string>
+    <string name="curated_classic_cartoons_title">Classic Cartoons</string>
+    <string name="curated_classic_cartoons_badge">CARTOONS</string>
+    <string name="curated_etree_title">Live Music Archive (Audio)</string>
+    <string name="curated_etree_badge">LIVE AUDIO</string>
+    <string name="home_badge_continue">RESUME</string>
+    <string name="home_badge_favorites">FAVORITES</string>
+    <string name="home_badge_ia_fav">IA · FAV</string>
+    <string name="home_badge_fav_col">FAV · COL</string>
+
+    <!-- Details -->
+    <string name="action_back">Back</string>
+    <string name="action_watch">Watch now</string>
+    <string name="action_favorite_add">Save to Favorites</string>
+    <string name="action_favorite_remove">Saved in Favorites</string>
+    <string name="details_loading">Loading details…</string>
+    <string name="details_unsupported_format">This item only contains legacy video formats that cannot play directly on this TV.</string>
+    <string name="details_subtitles_count">%1$d subtitle track(s) available</string>
+    <string name="details_no_subtitles">No external subtitles listed</string>
+    <string name="details_unknown_year">Year n/a</string>
+    <string name="details_unknown_creator">Public Archive</string>
+
+    <!-- Player -->
+    <string name="player_rewind_10">-10s</string>
+    <string name="player_forward_10">+10s</string>
+    <string name="player_play">Play</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_subtitles">Subtitles</string>
+    <string name="player_subtitles_off">Off</string>
+    <string name="player_buffering">Loading stream…</string>
+    <string name="player_error">Unable to play this video right now. Please try again shortly.</string>
+
+    <!-- Search -->
+    <string name="search_title">Explore the Archive</string>
+    <string name="search_placeholder">Search title, director, year, or link</string>
+    <string name="search_empty_prompt">Type a title, topic, link, or @username to explore videos, audio, and collections.</string>
+    <string name="search_no_results">No items found for “%1$s”.</string>
+
+    <!-- Favorites -->
+    <string name="favorites_title">My Favorites</string>
+    <string name="favorites_local_section">Saved on this TV</string>
+    <string name="favorites_local_empty">You haven’t saved any movies on this TV yet. Open any title and select “Save to Favorites”.</string>
+    <string name="favorites_ia_section">Public Favorites of @%1$s</string>
+    <string name="favorites_ia_unconfigured">Add your public Internet Archive @username in Settings to browse your public favorites here (no password needed).</string>
+    <string name="favorites_ia_empty">No public movies found in collection fav-%1$s.</string>
+    <string name="action_open_settings">Open Settings</string>
+
+    <!-- RSS Channels -->
+    <string name="rss_title">Media RSS Channels</string>
+    <string name="rss_subtitle">Add Internet Archive RSS feeds as custom sections on your Home screen.</string>
+    <string name="rss_input_label">collection-rss.php URL or collection identifier</string>
+    <string name="rss_add_button">Add Channel</string>
+    <string name="rss_remove_button">Remove</string>
+    <string name="rss_suggestions_section">Suggested Channels</string>
+    <string name="rss_suggestion_film_noir">Classic Film Noir</string>
+    <string name="rss_saved_section">Active Home Channels</string>
+    <string name="rss_saved_empty">No custom RSS channels added yet. Pick a suggestion above or enter a feed URL.</string>
+    <string name="rss_invalid_error">Could not read this Internet Archive RSS feed.</string>
+    <string name="action_close">Close</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_username_section">Internet Archive Public Account</string>
+    <string name="settings_username_hint">Enter only your public @username (e.g. archive_user) with no password.</string>
+    <string name="settings_save_username">Save Username</string>
+    <string name="settings_clear_username">Clear</string>
+    <string name="settings_language_section">App Language</string>
+    <string name="settings_language_hint">Defaults to English and switches to Portuguese automatically if your TV system is set to Portuguese. You can also choose manually.</string>
+    <string name="settings_lang_system">System default</string>
+    <string name="settings_lang_en">English</string>
+    <string name="settings_lang_pt">Português</string>
+
+    <!-- Collections, Playlist, Audio, Similar Items & Year Filters -->
+    <string name="collection_open">Open Collection</string>
+    <string name="collection_favorite_add">Favorite Collection</string>
+    <string name="collection_favorite_remove">Favorited Collection</string>
+    <string name="collection_play_playlist">Play Playlist</string>
+    <string name="collection_view_grid">Grid View</string>
+    <string name="collection_view_playlist">Playlist View</string>
+    <string name="collection_subcollections">Sub-collections &amp; Artists</string>
+    <string name="collection_items_section">Collection Items</string>
+    <string name="collection_filter_hint">Filter inside this collection…</string>
+    <string name="collection_empty">No items found with the current filters in this collection.</string>
+    <string name="collection_playlist_play_from_here">Play from here</string>
+    <string name="collection_subtitle_uploader">Uploader profile · %1$s</string>
+    <string name="collection_subtitle_profile">Profile · %1$s</string>
+    <string name="collection_subtitle_collection">Collection · %1$s</string>
+
+    <string name="details_similar_items">Similar Items</string>
+    <string name="details_tracks_section">Audio Tracks (%1$d)</string>
+    <string name="details_videos_section">Media files in this item (%1$d)</string>
+    <string name="details_listen_album">Listen Audio / Concert</string>
+    <string name="details_audio_tracks_badge">%1$s · %2$d tracks</string>
+
+    <string name="player_prev_item">Previous</string>
+    <string name="player_next_item">Next</string>
+    <string name="player_queue_badge">Item %1$d of %2$d</string>
+    <string name="player_audio_now_playing">Now Playing Audio</string>
+    <string name="player_audio_tracks">Tracklist</string>
+
+    <string name="filter_year_all">All years</string>
+    <string name="filter_year_pre70">Pre-1970</string>
+    <string name="filter_year_70s">70s</string>
+    <string name="filter_year_80s">80s</string>
+    <string name="filter_year_90s">90s</string>
+    <string name="filter_year_2000s">2000+</string>
+    <string name="filter_year_custom">Custom</string>
+    <string name="filter_year_from">From (year)</string>
+    <string name="filter_year_to">To (year)</string>
+    <string name="filter_year_apply">Apply</string>
+
+    <string name="search_mode_media">Media (Video/Audio)</string>
+    <string name="search_mode_collections">Explore Collections</string>
+    <string name="search_open_link">Open Link</string>
+
+    <string name="favorites_collections_section">Favorite Collections</string>
+    <string name="favorites_collections_empty">No favorite collections yet. Open any collection to save it here.</string>
+    <string name="favorites_pin_home">Pin to Home</string>
+    <string name="favorites_unpin_home">Pinned to Home</string>
+
+    <string name="settings_home_section">Customize Home Screen (Categories, Favorites &amp; Collections)</string>
+    <string name="settings_home_hint">Choose which categories, favorite lists, and collections appear as sections on your Home screen.</string>
+    <string name="settings_home_favorites_local">My Favorites (Saved on this TV)</string>
+    <string name="settings_home_favorites_ia">Favorites of @%1$s</string>
+    <string name="settings_home_visible">Visible on Home</string>
+    <string name="settings_home_hidden">Hidden from Home</string>
+
+    <!-- Continue Watching & History -->
+    <string name="home_continue_watching">Continue Watching</string>
+    <string name="details_continue_from">Continue from %1$s</string>
+    <string name="history_title">Playback History</string>
+    <string name="history_in_progress">In Progress</string>
+    <string name="history_played">Played History</string>
+    <string name="history_empty">No media has been played yet. Anything you watch or listen to will appear here.</string>
+    <string name="history_clear">Clear History</string>
+    <string name="history_completed_badge">COMPLETED</string>
+
+    <string name="details_load_error_title">Could not load this item</string>
+
+    <string name="action_details">Details</string>
+    <string name="collection_view_list">List View</string>
+    <string name="collection_filters">Filters</string>
+    <string name="collection_filters_clear">Clear</string>
+    <string name="collection_loading">Loading catalog…</string>
+    <string name="search_loading">Searching the Internet Archive…</string>
+    <string name="favorites_loading">Loading public favorites…</string>
+
+    <!-- Multi-Theme System -->
+    <string name="settings_theme_section">Set-Top Box Visual Theme</string>
+    <string name="settings_theme_hint">Choose the look inspired by classic TV receiver eras.</string>
+    <string name="theme_cabo_90s">90s Cable</string>
+    <string name="theme_satellite_2000">2000s Satellite</string>
+    <string name="theme_teletext_green">Teletext P100</string>
+
+    <!-- CRT & Retro Video Filters -->
+    <string name="settings_scanline_section">Retro Video Filter / CRT</string>
+    <string name="settings_scanline_hint">Choose crisp pixel-perfect scanlines for smooth playback, or enable advanced retro effects like curved CRT tubes, VHS, and classic film.</string>
+    <string name="scanline_off">Off</string>
+    <string name="scanline_240p_px">Scanlines · Bold (240p)</string>
+    <string name="scanline_480i_px">Scanlines · Fine</string>
+    <string name="scanline_rgb_px">Scanlines · RGB Grid</string>
+    <string name="scanline_crt_480i">Living Room CRT · 90s</string>
+    <string name="scanline_arcade_80s">Arcade CRT · 80s</string>
+    <string name="scanline_vhs_tape">VHS Tape · Analog</string>
+    <string name="scanline_rf_antenna">RF Signal · VHF Antenna</string>
+    <string name="scanline_phosphor_green">Green Monitor · P39</string>
+    <string name="scanline_phosphor_amber">Amber Monitor · P3</string>
+    <string name="scanline_cinema_16mm">16mm Cinema · B&amp;W</string>
+    <string name="scanline_film_70s">70s Film · Color</string>
+    <string name="scanline_broadcast_pvm">Studio PVM · Trinitube</string>
+    <string name="scanline_desc_off">Original digital video without filters</string>
+    <string name="scanline_desc_240p_px">Bold 240p scanlines with zero impact on smoothness</string>
+    <string name="scanline_desc_480i_px">Fine, subtle scanlines keeping full video clarity</string>
+    <string name="scanline_desc_rgb_px">Crisp horizontal scanlines + subtle RGB grid</string>
+    <string name="scanline_desc_crt_480i">Curved CRT glass + classic living-room 90s tube look</string>
+    <string name="scanline_desc_arcade_80s">Bold 240p scanlines + vibrant arcade colors</string>
+    <string name="scanline_desc_vhs_tape">VHS color bleed, tracking &amp; analog tape noise</string>
+    <string name="scanline_desc_rf_antenna">VHF ghost echo + light antenna snow</string>
+    <string name="scanline_desc_phosphor_green">Green monochrome monitor + crisp scanlines</string>
+    <string name="scanline_desc_phosphor_amber">Warm amber monochrome monitor + crisp scanlines</string>
+    <string name="scanline_desc_cinema_16mm">High-contrast B&amp;W + film grain &amp; flicker</string>
+    <string name="scanline_desc_film_70s">Warm 70s film colors + fine grain</string>
+    <string name="scanline_desc_broadcast_pvm">Flat studio monitor + fine RGB grille</string>
+    <string name="settings_scanline_intensity">Filter Intensity</string>
+    <string name="scanline_intensity_subtle">Subtle</string>
+    <string name="scanline_intensity_medium">Normal</string>
+    <string name="scanline_intensity_strong">Strong</string>
+    <string name="settings_scanline_experimental_label">Advanced visual effects (Experimental)</string>
+    <string name="settings_scanline_experimental_hint">Enables richer effects like curved screen, VHS distortion, and retro colors. May make video playback slower on some TVs.</string>
+    <string name="settings_scanline_experimental_off">Off</string>
+    <string name="settings_scanline_experimental_on">On</string>
+
+    <!-- Nostalgic Loading Messages (21 per scenario = 126 total) -->
+    <string-array name="loading_messages_home">
+        <item>Tuning in the classic cable channels…</item>
+        <item>Adjusting the satellite dish to the archive…</item>
+        <item>Loading the late-night TV schedule…</item>
+        <item>Rewinding the VHS tapes on the shelf…</item>
+        <item>Syncing the retro channel guide…</item>
+        <item>Pulling the best videos, concerts, and cartoons…</item>
+        <item>Cleaning the VCR tape heads before showtime…</item>
+        <item>Giving the CRT television a friendly side tap…</item>
+        <item>Flipping through the printed cable TV guide…</item>
+        <item>Adjusting the foil on the rabbit-ears VHF antenna…</item>
+        <item>Plugging the digital set-top box into the wall…</item>
+        <item>Swapping the AA batteries in the living room remote…</item>
+        <item>Waiting for the late-night feature bumper to roll…</item>
+        <item>Locking onto the C-band satellite signal…</item>
+        <item>Checking tonight’s 24-hour electronic program guide…</item>
+        <item>Jotting down movie air times in the TV notebook…</item>
+        <item>Wiping the glass CRT screen with an anti-static cloth…</item>
+        <item>Switching to Channel 3 for audio and video input…</item>
+        <item>Clearing up the snow with the fine-tuning dial…</item>
+        <item>Popping the popcorn while the lineup goes live…</item>
+        <item>Receiving the feed straight from the broadcast tower…</item>
+    </string-array>
+
+    <string-array name="loading_messages_details">
+        <item>Reading the back cover of the VHS tape…</item>
+        <item>Checking the rental store index card…</item>
+        <item>Inspecting tracks, chapters, and subtitles…</item>
+        <item>Looking through the original sleeve notes…</item>
+        <item>Listing the media files inside this item…</item>
+        <item>Checking the edition credits…</item>
+        <item>Making sure the previous renter rewound the tape…</item>
+        <item>Reading the blurb on the plastic rental clamshell…</item>
+        <item>Checking whether it was recorded in SP or EP mode…</item>
+        <item>Unfolding the booklet tucked inside the DVD case…</item>
+        <item>Checking the release year stamped on the label…</item>
+        <item>Reading the runtime handwritten in ink on the sticker…</item>
+        <item>Looking for hidden bonus tracks at the end of the tape…</item>
+        <item>Inspecting the magnetic tape reel condition…</item>
+        <item>Confirming subtitle languages on the original cover…</item>
+        <item>Reading the note left by the previous collector…</item>
+        <item>Checking the catalog number on the box spine…</item>
+        <item>Checking if this edition is dubbed or subtitled…</item>
+        <item>Checking the chapter index on the back of the LaserDisc…</item>
+        <item>Verifying the director and classic studio credits…</item>
+        <item>Unfolding the promotional poster inside the box…</item>
+    </string-array>
+
+    <string-array name="loading_messages_player">
+        <item>Inserting the tape into the VCR…</item>
+        <item>Adjusting tracking to clear the picture…</item>
+        <item>Warming up the CRT tube…</item>
+        <item>Locking onto the audio and video signal…</item>
+        <item>Spinning up the deck and cueing playback…</item>
+        <item>Almost there — stabilizing the broadcast signal…</item>
+        <item>Running the tape past the cleaning roller…</item>
+        <item>Waiting for the CRT picture tube to reach peak brightness…</item>
+        <item>Syncing Hi-Fi stereo audio with 4:3 picture…</item>
+        <item>Plugging in the yellow, red, and white RCA cables…</item>
+        <item>Switching the TV over to AV1 before pressing play…</item>
+        <item>Fading from the VCR blue screen into the feature…</item>
+        <item>Calibrating scanlines on the studio PVM monitor…</item>
+        <item>Degaussing the screen with that classic thump…</item>
+        <item>Aligning the pinch roller inside the VHS deck…</item>
+        <item>Clearing the opening analog static from the tape…</item>
+        <item>Dialing in NTSC contrast and color saturation…</item>
+        <item>Releasing pause to pick up right where you left off…</item>
+        <item>Checking the volume bar on the green TV OSD…</item>
+        <item>Cueing the reel right up to the opening scene…</item>
+        <item>Signal locked — starting playback in a moment…</item>
+    </string-array>
+
+    <string-array name="loading_messages_collection">
+        <item>Opening this collection shelf at the video store…</item>
+        <item>Lining up the video and cartoon tapes…</item>
+        <item>Pulling the classics from the lineup…</item>
+        <item>Browsing the rare recordings catalog…</item>
+        <item>Arranging the covers on the channel showcase…</item>
+        <item>Fetching more titles in this broadcast block…</item>
+        <item>Walking down the new-releases aisle at the video shop…</item>
+        <item>Sorting late-night SP and SLP broadcast recordings…</item>
+        <item>Dusting off the VHS sleeves and LaserDisc jackets…</item>
+        <item>Putting together the Saturday morning marathon…</item>
+        <item>Stacking tapes from the cult and rarities shelf…</item>
+        <item>Reading every spine along the wooden bookcase…</item>
+        <item>Sorting episodes by decade and network…</item>
+        <item>Pulling out the cardboard box full of labeled tapes…</item>
+        <item>Opening the lit showcase of featured classics…</item>
+        <item>Separating live concerts and vintage music videos…</item>
+        <item>Gathering weekend TV specials from the archive…</item>
+        <item>Lining up a queue of tapes to watch back-to-back…</item>
+        <item>Checking the complete catalog on this shelf…</item>
+        <item>Checking newly digitized arrivals in the vault…</item>
+        <item>Facing the colorful covers forward on the display rack…</item>
+    </string-array>
+
+    <string-array name="loading_messages_search">
+        <item>Scanning the secret cable TV vaults…</item>
+        <item>Searching down the video store aisles…</item>
+        <item>Digging for clips, films, and cartoons…</item>
+        <item>Pulling tapes from the central vault…</item>
+        <item>Filtering the video and audio lineup…</item>
+        <item>Almost finding that gem in the archive…</item>
+        <item>Checking the card catalog behind the rental counter…</item>
+        <item>Sweeping the UHF/VHF dial for hidden rarities…</item>
+        <item>Looking behind the tape crates in the back room…</item>
+        <item>Leafing through the printed 1995 TV program guide…</item>
+        <item>Asking the video clerk if that tape was returned…</item>
+        <item>Tracking down rare broadcasts on the Internet Archive…</item>
+        <item>Scanning across the channel dial for this title…</item>
+        <item>Climbing the rolling ladder to check the top shelves…</item>
+        <item>Cross-checking titles, directors, and decades…</item>
+        <item>Unlocking the archive of historical broadcasts…</item>
+        <item>Checking the video store special-request binder…</item>
+        <item>Sifting through home tapes, commercials, and classics…</item>
+        <item>Tuning old frequencies to locate this collection…</item>
+        <item>Reading every handwritten spine label in storage…</item>
+        <item>Picking out the best matches for your living room TV…</item>
+    </string-array>
+
+    <string-array name="loading_messages_favorites">
+        <item>Opening your private box of recorded tapes…</item>
+        <item>Pulling your personal collection off the shelf…</item>
+        <item>Loading favorites saved on your set-top box…</item>
+        <item>Gathering the recordings you bookmarked…</item>
+        <item>Bringing back your all-time classics…</item>
+        <item>Checking your highlight reel tape…</item>
+        <item>Opening the secret drawer of TV-recorded cassettes…</item>
+        <item>Grabbing your tapes with handwritten pen labels…</item>
+        <item>Checking the tapes with broken tabs so nothing gets erased…</item>
+        <item>Gathering your golden picks from the personal library…</item>
+        <item>Opening the leather case of your favorite titles…</item>
+        <item>Pulling out your favorite Sunday-night rewatches…</item>
+        <item>Checking your starred collections…</item>
+        <item>Syncing favorites from your public profile…</item>
+        <item>Slipping your favorite editions out of their sleeves…</item>
+        <item>Stacking your personal picks beside the VCR…</item>
+        <item>Recalling the movies you saved for tonight’s screening…</item>
+        <item>Cueing up clips and cartoons taped on the 6-hour reel…</item>
+        <item>Reading the titles stored in receiver memory…</item>
+        <item>Arranging your personal shelf in spotlight order…</item>
+        <item>Ready to revisit your favorite classics…</item>
+    </string-array>
+
+    <!-- Up Next -->
+    <string name="player_up_next_badge">UP NEXT · %1$02d/%2$02d</string>
+    <string name="player_up_next_countdown">Playing in %1$ds…</string>
+    <string name="player_up_next_play_now">Play now</string>
+    <string name="player_up_next_cancel">Cancel</string>
+
+    <!-- Advanced Media Filters -->
+    <string name="filter_type_all">All</string>
+    <string name="filter_type_video">Video</string>
+    <string name="filter_type_audio">Audio</string>
+    <string name="filter_lang_all">All languages</string>
+    <string name="filter_lang_pt">Portuguese</string>
+    <string name="filter_lang_en">English</string>
+    <string name="filter_lang_es">Spanish</string>
+    <string name="filter_lang_fr">French</string>
+    <string name="filter_lang_ja">Japanese</string>
+    <string name="filter_collection_hint">Collection (e.g. classic_cartoons)</string>
+    <string name="filter_subject_hint">Subject (e.g. rock, anime)</string>
+    <string name="filter_creator_hint">Creator (e.g. Chaplin)</string>
+    <string name="filter_apply">Apply</string>
+
+    <!-- Home Section Ordering -->
+    <string name="settings_home_order_title">Home Section Order</string>
+    <string name="settings_home_order_hint">Use Up and Down with your remote to set the position of each section on the Home screen.</string>
+    <string name="settings_home_order_up">Up</string>
+    <string name="settings_home_order_down">Down</string>
+    <string name="settings_home_order_reset">Reset default order</string>
+
+    <!-- Theme Catalog -->
+    <string name="theme_group_cable">Cable &amp; Satellite TV</string>
+    <string name="theme_group_dvr_ppv">DVR, Interactive TV &amp; Cinema</string>
+    <string name="theme_group_crt_broadcast">CRT, VHS &amp; Teletext Screens</string>
+    <string name="theme_group_os_retro">OS, Players &amp; Retro Aesthetics</string>
+    <string name="theme_light_badge">LIGHT</string>
+    <string name="theme_vhs_blue">VHS Blue Screen</string>
+    <string name="theme_cable_crimson">Crimson Cable 2000s</string>
+    <string name="theme_prevue_classic">PeekVue Guide 90s</string>
+    <string name="theme_amber_studio">Broadcast Amber</string>
+    <string name="theme_media_center_aero">Media Center 2006</string>
+    <string name="theme_ppv_gold">Pay-Per-View Gold</string>
+    <string name="theme_frutiger_aero">Frutiger Aero</string>
+    <string name="theme_wmp_9">VMP 9/10</string>
+    <string name="theme_mpc_hc">VMP Classic</string>
+    <string name="theme_genx_soft_club">Gen X Soft Club</string>
+    <string name="theme_y2k_chrome">Y2K Chrome</string>
+    <string name="theme_macos_aqua">Pear OS Hydro</string>
+    <string name="theme_win95">Doors 95</string>
+    <string name="theme_skeuomorphism">Skeuomorphism</string>
+
+    <!-- Settings Tabs -->
+    <string name="settings_tab_general">General</string>
+    <string name="settings_tab_home">Home Screen</string>
+    <string name="settings_tab_appearance">Appearance &amp; Themes</string>
+    <string name="settings_tab_remote">Remote Control</string>
+    <string name="settings_tab_about">About</string>
+
+    <!-- Phone Web Remote Control -->
+    <string name="settings_remote_section">Phone Web Remote Control</string>
+    <string name="settings_remote_hint">Turn any phone on the same Wi-Fi network into a retro ARCHIVESTREAM IR remote that adapts live to the active theme — with D-Pad, media, volume, keyboard, and .json backup/restore for preferences and favorites.</string>
+    <string name="settings_remote_enable">Enable Phone Remote</string>
+    <string name="settings_remote_disable">Stop Server</string>
+    <string name="settings_remote_new_token">New Pairing Code</string>
+    <string name="settings_remote_active_badge">LOCAL SERVER ACTIVE</string>
+    <string name="settings_remote_inactive_badge">OFF</string>
+    <string name="settings_remote_steps">1. Connect your phone to the same Wi-Fi network as this TV.\n2. Scan the QR Code with your phone camera.\n3. Control the TV right from your browser and export or import your .json backup under Options.</string>
+    <string name="settings_remote_no_wifi">No local Wi-Fi or Ethernet network detected on this TV. Connect to a network and try again.</string>
+
+    <string name="remote_msg_unknown_action">Unknown action: %1$s</string>
+    <string name="remote_msg_unsupported">Not supported</string>
+    <string name="remote_msg_empty_input">Enter text or a link.</string>
+    <string name="remote_msg_username_saved">Username saved on TV!</string>
+    <string name="remote_msg_rss_added">RSS channel added: %1$s</string>
+    <string name="remote_msg_rss_invalid">Invalid or unreachable RSS feed.</string>
+    <string name="remote_msg_searching">Searching “%1$s” on TV…</string>
+    <string name="remote_msg_opening_profile">Opening profile %1$s on TV…</string>
+    <string name="remote_msg_opening_item">Opening %1$s on TV…</string>
+    <string name="remote_msg_backup_exported">.json backup exported to phone.</string>
+    <string name="remote_msg_backup_restored">Backup restored! %1$d favs, %2$d collections, %3$d RSS, %4$d history.</string>
+    <string name="remote_msg_backup_invalid">Invalid JSON backup file.</string>
+
+    <!-- Retro Green Volume OSD -->
+    <string name="settings_retro_volume_section">Retro Volume Indicator (Green OSD)</string>
+    <string name="settings_retro_volume_hint">Replaces the native Android TV volume bar with a classic CRT phosphor-green OSD. On TVs controlled via IR or HDMI-CEC, the TV’s own volume remains active.</string>
+    <string name="settings_retro_volume_off">Off (System default)</string>
+    <string name="settings_retro_volume_on">On (Retro Green OSD)</string>
+    <string name="settings_retro_volume_test">Test OSD</string>
+    <string name="settings_retro_volume_diag_ok">System audio detected (0–%1$d): compatible with the retro OSD.</string>
+    <string name="settings_retro_volume_diag_fixed">Fixed volume detected (HDMI-CEC / IR): remote adjusts volume directly on the TV.</string>
+
+    <!-- Dynamic Search Facets -->
+    <string name="filter_facets_collections">Collections in results</string>
+    <string name="filter_facets_subjects">Subjects in results</string>
+    <string name="filter_facets_creators">Creators in results</string>
+
+    <!-- Autoplay Next & Player Playlist -->
+    <string name="settings_autoplay_next_section">Sequential Playback (Up Next)</string>
+    <string name="settings_autoplay_next_hint">Automatically continues to the next video in the same list or item when playback ends.</string>
+    <string name="settings_autoplay_next_on">On (Continue in list)</string>
+    <string name="settings_autoplay_next_off">Off</string>
+    <string name="player_playlist_button">Playlist</string>
+    <string name="player_playlist_title">Video Playlist</string>
+    <string name="player_playlist_now_playing">PLAYING</string>
+    <string name="player_autoplay_toggle_on">Up Next: ON</string>
+    <string name="player_autoplay_toggle_off">Up Next: OFF</string>
+
+    <!-- Uploader Profile -->
+    <string name="action_uploader_profile">Profile: %1$s</string>
+
+    <!-- Media Kind Labels -->
+    <string name="media_kind_video">Video</string>
+    <string name="media_kind_audio">Audio</string>
+    <string name="media_kind_collection">Collection</string>
+    <string name="search_results_queue_title">Search Results</string>
+
+    <!-- Retro Cable TV / VCR OSD Player -->
+    <string name="player_synopsis">Synopsis</string>
+    <string name="player_synopsis_empty">No synopsis available for this item on the Internet Archive.</string>
+    <string name="player_channel_default">ARCHIVE TV</string>
+    <string name="player_seek_hint">◀ -15s / +15s ▶</string>
+    <string name="settings_player_clock_section">Clock in Player OSD Banner</string>
+    <string name="settings_player_clock_hint">Displays the current time in the top-right tab of the retro player banner, inspired by classic cable set-top boxes.</string>
+    <string name="settings_player_clock_on">On (Show clock)</string>
+    <string name="settings_player_clock_off">Off</string>
+
+    <!-- 13 Additional Themes (Cable, DVR & Interactive TV) -->
+    <string name="theme_directv_hd_2008">DiretoTV HD 2008</string>
+    <string name="theme_rca_jade_2004">ARC Jade 2004</string>
+    <string name="theme_sat_aqua_2003">Satellite Teal 2003</string>
+    <string name="theme_program_guide_2005">Program Guide 2005</string>
+    <string name="theme_dtv_emerald_2000">DTV Emerald 2000</string>
+    <string name="theme_dtv_midnight_2005">Cobalt Banner 2005</string>
+    <string name="theme_tivo_classic_2001">TeeVoo Classic 2001</string>
+    <string name="theme_tivo_steel_2001">TeeVoo Steel 2001</string>
+    <string name="theme_sky_brasil_2000">Nuvem Brasil 2000</string>
+    <string name="theme_tvguide_silver_2006">Tube Guide Silver 2006</string>
+    <string name="theme_webtv_dish_2000">SurfTV / Plate 2000</string>
+    <string name="theme_ultimatetv_slate_2002">PenultimateTV Slate 2002</string>
+    <string name="theme_dtv_tivo_ppv_2001">DirSat PPV Indigo 2001</string>
+
+    <!-- Global Navigation, Public Profiles & Multi-File Flow -->
+    <string name="nav_breadcrumb_home">Home</string>
+    <string name="collection_parent_label">Part of:</string>
+    <string name="profile_tab_uploads">Uploads</string>
+    <string name="profile_tab_collections">Collections</string>
+    <string name="profile_tab_favorites">Public Favorites</string>
+    <string name="profile_favorites_empty">No public video or audio favorites found on this profile.</string>
+    <string name="details_continue_episode">Resume · Ep. %1$02d (%2$s)</string>
+    <string name="details_episode_in_progress">IN PROGRESS</string>
+    <string name="details_creator_search">More from %1$s</string>
+    <string name="collection_quick_play">Watch</string>
+
+    <!-- Splash Screen -->
+    <string name="splash_channel_source">CH 01 · archive.org</string>
+    <string name="splash_format_version">16:9 · v%1$s</string>
+
+    <!-- Theme-Adaptive Splash Screen & Preview -->
+    <string name="splash_version_label">v%1$s</string>
+    <string name="splash_channel_ratio">CH 01 · 16:9</string>
+    <string name="splash_decoder_loading">Tuning channels…</string>
+    <string name="splash_decoder_ready">Signal ready</string>
+    <string name="splash_teletext_loading">LOADING CHANNELS...</string>
+    <string name="splash_teletext_ready">BROADCAST READY</string>
+    <string name="splash_vhs_loading">LOADING TAPE · AUTO TRACKING</string>
+    <string name="splash_vhs_ready">SIGNAL LOCKED</string>
+    <string name="splash_amber_loading">Calibrating signal…</string>
+    <string name="splash_amber_ready">Signal synced</string>
+    <string name="splash_cinema_loading">Preparing session…</string>
+    <string name="splash_cinema_ready">Session ready</string>
+    <string name="splash_win32_loading">Starting…</string>
+    <string name="splash_win32_ready">Ready</string>
+    <string name="splash_aqua_loading">Loading library…</string>
+    <string name="splash_aqua_ready">Library ready</string>
+    <string name="splash_aero_loading">Loading media…</string>
+    <string name="splash_aero_ready">Ready to play</string>
+    <string name="splash_y2k_loading">SYNCING STREAM...</string>
+    <string name="splash_y2k_ready">STREAM READY</string>
+    <string name="settings_splash_style_section">Splash Screen Style</string>
+    <string name="settings_splash_style_hint">Choose between the theme-adaptive splash (6 archetypes covering all 30 themes) or the official monochrome brand splash.</string>
+    <string name="settings_splash_style_theme">Match active theme</string>
+    <string name="settings_splash_style_brand">Official Brand (SMPTE)</string>
+    <string name="settings_splash_preview">Preview Splash</string>
+
+    <!-- Funny Randomized Splash Screen Loading Messages -->
+    <string-array name="splash_messages_brand_smpte">
+        <item>Aligning the color bars before going live…</item>
+        <item>Hold onto the remote, the signal is warming up…</item>
+        <item>Clearing out the late-night broadcast static…</item>
+        <item>Paging the master control room operator…</item>
+        <item>Making sure the roof antenna didn’t drift…</item>
+    </string-array>
+
+    <string-array name="splash_messages_decoder_epg">
+        <item>Adjusting the foil on the rabbit ears for better signal…</item>
+        <item>Giving the remote batteries the classic tap-tap fix…</item>
+        <item>Set-top box thinking… it swears it didn’t freeze…</item>
+        <item>Pulling the full channel guide before showtime…</item>
+        <item>Hunting the right channel without calling support…</item>
+    </string-array>
+
+    <string-array name="splash_messages_teletext">
+        <item>WAITING FOR PAGE 100 WITHOUT LOSING PATIENCE...</item>
+        <item>HOPING THE PAGE CAROUSEL DOESN’T SKIP A BEAT...</item>
+        <item>WARMING UP THE GREEN PHOSPHOR PICTURE TUBE...</item>
+        <item>LOADING 40 COLUMNS OF PURE NOSTALGIA...</item>
+        <item>DECODING GREEN PIXELS AT 1989 SPEED...</item>
+    </string-array>
+
+    <string-array name="splash_messages_vhs_blue">
+        <item>REWINDING THE TAPE SO WE DODGE THE LATE FEE...</item>
+        <item>TWEAKING TRACKING UNTIL THE SNOW CLEARS UP...</item>
+        <item>GENTLY DUSTING OFF THE VCR TAPE HEADS...</item>
+        <item>CROSSING FINGERS THE TAPE DOESN’T JAM INSIDE...</item>
+        <item>PEELING THE HANDWRITTEN LABEL ON THE SPINE...</item>
+    </string-array>
+
+    <string-array name="splash_messages_amber_studio">
+        <item>Degaussing the studio CRT with that classic thump…</item>
+        <item>Warming up the amber tube to the sweet spot…</item>
+        <item>Locking scanlines so the picture stays rock steady…</item>
+        <item>Checking every BNC cable behind the studio rack…</item>
+        <item>Dialing sharp focus on the reference monitor…</item>
+    </string-array>
+
+    <string-array name="splash_messages_dvr_cinema">
+        <item>Popping the popcorn while the room dims…</item>
+        <item>Lowering the lights and saving the best couch seat…</item>
+        <item>Checking if the DVR hard drive still has room…</item>
+        <item>Skipping past the commercials straight to feature time…</item>
+        <item>Rolling out the red carpet for tonight’s screening…</item>
+    </string-array>
+
+    <string-array name="splash_messages_classic_win32">
+        <item>Defragmenting the video shelf into neat blue blocks…</item>
+        <item>Please wait… the hourglass promises it’s working…</item>
+        <item>Dialing in… nobody pick up the landline phone…</item>
+        <item>Searching the system folder for missing codecs…</item>
+        <item>Loading the progress bar that loves stopping at 99%…</item>
+    </string-array>
+
+    <string-array name="splash_messages_macos_aqua">
+        <item>Polishing those translucent jelly buttons to a shine…</item>
+        <item>Arranging your library with studio-grade tidiness…</item>
+        <item>Lining up covers on the shelf with glossy highlights…</item>
+        <item>Bouncing happily in the dock while reels arrive…</item>
+        <item>Making everything spotless and ready for play…</item>
+    </string-array>
+
+    <string-array name="splash_messages_aero_media">
+        <item>Wiping fingerprints off the frosted glass frame…</item>
+        <item>Picking tonight’s psychedelic audio visualizer…</item>
+        <item>Syncing the living room in crisp high definition…</item>
+        <item>Lighting up the blue glow on the media controls…</item>
+        <item>Loading the library with peak 2000s style intact…</item>
+    </string-array>
+
+    <string-array name="splash_messages_y2k_softclub">
+        <item>SURVIVING THE Y2K BUG JUST TO PRESS PLAY...</item>
+        <item>BUFFING THE FUTURISTIC YEAR-2000 CHROME...</item>
+        <item>SYNCING THE CATALOG AT MILLENNIUM SPEED...</item>
+        <item>PULLING CLIPS STRAIGHT FROM THE TURN OF THE CENTURY...</item>
+        <item>CALIBRATING METALLIC SHEEN FOR YOUR LIVING ROOM...</item>
+    </string-array>
+
+    <!-- Streamlined Filters & Quick Search -->
+    <string name="filter_section_type">Type</string>
+    <string name="filter_section_language">Language</string>
+    <string name="filter_section_period">Period</string>
+    <string name="filter_lang_short_all">All</string>
+    <string name="filter_lang_short_pt">PT</string>
+    <string name="filter_lang_short_en">EN</string>
+    <string name="filter_lang_short_es">ES</string>
+    <string name="filter_lang_short_fr">FR</string>
+    <string name="filter_lang_short_ja">JA</string>
+    <string name="filter_facet_tab_subjects">Subjects (%1$d)</string>
+    <string name="filter_facet_tab_creators">Creators (%1$d)</string>
+    <string name="filter_facet_tab_collections">Collections (%1$d)</string>
+    <string name="filter_more_text">More filters (text)</string>
+    <string name="filter_hide_text">Hide text</string>
+    <string name="filter_done">Done</string>
+    <string name="collection_filters_count">Filters (%1$d)</string>
+    <string name="filter_clear_all">Clear all</string>
+    <string name="search_clear_query">Clear</string>
+    <string name="search_quick_title">Quick explore</string>
+    <string name="search_results_count">%1$d results</string>
+    <string name="collection_items_count">%1$d items</string>
+    <string name="filter_active_text_chip">Search: %1$s</string>
+    <string name="filter_active_collection_chip">Collection: %1$s</string>
+    <string name="filter_active_subject_chip">Subject: %1$s</string>
+    <string name="filter_active_creator_chip">Creator: %1$s</string>
+    <string name="search_quick_saturday_cartoons">Saturday Morning Cartoons</string>
+    <string name="search_quick_dvd_tray">The DVD Tray</string>
+    <string name="search_quick_80s">80s</string>
+    <string name="search_quick_90s">90s</string>
+    <string name="search_quick_scifi_horror">Sci-Fi &amp; Horror</string>
+    <string name="search_quick_commercials">Retro Commercials</string>
+
+    <!-- About & Updates -->
+    <string name="about_version_section">Version &amp; Updates</string>
+    <string name="about_version_badge">ArchiveStream v%1$s (build %2$d)</string>
+    <string name="about_license_badge">MIT Open Source</string>
+    <string name="about_client_only_badge">Client-Only · Zero Ads</string>
+    <string name="about_check_updates">Check for Updates</string>
+    <string name="about_checking_updates">Checking GitHub Releases…</string>
+    <string name="about_update_idle_hint">Press the button above to check GitHub Releases for a newer version on demand.</string>
+    <string name="about_update_up_to_date">You are running the latest version (v%1$s).</string>
+    <string name="about_update_no_release">Current build v%1$s. No public release tag has been published on GitHub yet.</string>
+    <string name="about_update_available_title">New release available: %1$s (current: v%2$s)</string>
+    <string name="about_update_available_hint">Scan the GitHub QR Code below to download the APK from %1$s</string>
+    <string name="about_update_error_rate_limit">GitHub API rate limit reached. Try again later or open Releases via the QR Code below.</string>
+    <string name="about_update_error_network">Could not reach GitHub. Check your TV Wi-Fi or Ethernet connection.</string>
+    <string name="about_update_error_unknown">Could not check for updates right now.</string>
+
+    <string name="about_project_section">Open-Source Community Project</string>
+    <string name="about_project_desc">ArchiveStream is a personal open-source project created by @joao-name to share with the community. Any feedback, issue report, idea, or pull request on GitHub is welcome.</string>
+    <string name="about_ai_transparency_body">AI Transparency: built with Google Antigravity IDE and Google Gemini models across 110+ iterations, with human product direction, UX curation, and real Android TV testing.</string>
+    <string name="about_github_qr_badge">GITHUB REPOSITORY &amp; RELEASES</string>
+    <string name="about_github_qr_hint">Scan to view source code, the New User Guide, release APKs, or send feedback.</string>
+
+    <string name="about_disclaimer_section">Disclaimer &amp; Support the Internet Archive</string>
+    <string name="about_disclaimer_ownership">ArchiveStream does not own, host, or store any media files. All indexed videos, audio recordings, and metadata belong to their original creators and are served directly from the public Internet Archive (archive.org).</string>
+    <string name="about_disclaimer_no_donations">This is a personal non-commercial project built to help the community. I do not monetize this app and I do not accept donations. If you would still like to donate, please donate directly to the Internet Archive.</string>
+    <string name="about_donate_qr_badge">DONATE TO THE INTERNET ARCHIVE</string>
+    <string name="about_donate_qr_hint">Scan this QR Code on your phone to support archive.org directly.</string>
+
+    <string name="about_credits_section">Credits, Libraries &amp; Tools</string>
+    <string name="about_credits_archive">Catalog &amp; Preservation: Internet Archive (archive.org) and its uploaders &amp; archivists.</string>
+    <string name="about_credits_stack">Android TV Stack: Kotlin, Jetpack Compose for TV, AndroidX Media3, Hilt, Room, DataStore, Retrofit, OkHttp, Coil &amp; ZXing.</string>
+    <string name="about_credits_fonts">Fonts (SIL OFL): Chakra Petch (Cadson Demak), Share Tech Mono (Carrois Apostrophe) &amp; VT323 (Peter Hull).</string>
+    <string name="about_credits_tools">Tools &amp; Skills: Google Antigravity, Google Gemini, Impeccable (Apache 2.0), Unslop by Damir Sokolovsky @heydamir (CC-BY-4.0) &amp; SonarQube complexity rules.</string>
+</resources>

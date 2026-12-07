@@ -1,0 +1,32 @@
+# Gradle & Build
+.gradle/
+build/
+**/build/
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+# APKs (distributed via GitHub Releases, not tracked in Git)
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local agent tooling, third-party skills, and internal drafts (kept locally only)
+.agent/
+.agents/
+.impeccable/
+.docs/
+PRODUCT.md
+

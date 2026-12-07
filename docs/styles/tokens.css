@@ -1,0 +1,273 @@
+/* ==========================================================================
+   ArchiveStream — Design Tokens & Offline Fonts (/unslop)
+   ========================================================================== */
+
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("../fonts/chakra_petch_medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("../fonts/chakra_petch_semibold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("../fonts/chakra_petch_bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Share Tech Mono";
+  src: url("../fonts/share_tech_mono_regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "VT323";
+  src: url("../fonts/vt323_regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Fonts */
+  --font-ui: "Chakra Petch", system-ui, -apple-system, sans-serif;
+  --font-mono: "Share Tech Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-vt: "VT323", ui-monospace, monospace;
+
+  /* 4px Spacing Scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-20: 80px;
+  --sp-24: 96px;
+
+  /* Single Motion Curve */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-mid: 220ms;
+  --dur-enter: 360ms;
+
+  /* Radii (default Cabo Anos 90) */
+  --r-control: 8px;
+  --r-card: 10px;
+  --r-panel: 12px;
+
+  /* Default Page Theme: Cabo Anos 90 */
+  --bg: #020817;
+  --bg-deep: #010510;
+  --surface: #04122E;
+  --surface-card: #071A42;
+  --surface-raised: #0B265C;
+  --surface-header: #04112B;
+  --hairline: rgba(232, 241, 255, 0.10);
+  --rim: #4C82D6;
+  --bevel-light: #4C82D6;
+  --bevel-dark: #02091A;
+  --bevel-inset-light: #2B559C;
+  --bevel-inset-dark: #010612;
+  --bevel-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+  --fg-primary: #E8F1FF;
+  --fg-secondary: #93C5FD;
+  --fg-muted: #7FA4D4;
+  --accent: #FACC15;
+  --accent-ink: #04122E;
+  --osd-green: #4ADE80;
+  --osd-green-bg: rgba(34, 197, 94, 0.14);
+  --alert: #EF4444;
+  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.36);
+}
+
+/* Theme 2: Satélite Digital 2000s */
+[data-page-theme="satellite-2000"] {
+  --bg: #070B14;
+  --bg-deep: #04070E;
+  --surface: #0D121D;
+  --surface-card: #171E2B;
+  --surface-raised: #232D3F;
+  --surface-header: #0D121D;
+  --hairline: rgba(241, 245, 249, 0.10);
+  --rim: #64748B;
+  --bevel-light: #94A3B8;
+  --bevel-dark: #05070C;
+  --bevel-inset-light: #475569;
+  --bevel-inset-dark: #03050A;
+  --fg-primary: #F1F5F9;
+  --fg-secondary: #CBD5E1;
+  --fg-muted: #94A3B8;
+  --accent: #38BDF8;
+  --accent-ink: #020617;
+  --osd-green: #7DD3FC;
+  --osd-green-bg: rgba(56, 189, 248, 0.14);
+  --r-control: 8px;
+  --r-card: 10px;
+  --r-panel: 12px;
+}
+
+/* Theme 3: Teletexto P100 */
+[data-page-theme="teletext-green"] {
+  --font-ui: "Share Tech Mono", ui-monospace, monospace;
+  --bg: #000000;
+  --bg-deep: #000000;
+  --surface: #020B04;
+  --surface-card: #031207;
+  --surface-raised: #072911;
+  --surface-header: #000000;
+  --hairline: rgba(0, 230, 92, 0.32);
+  --rim: #00E65C;
+  --bevel-light: #00E65C;
+  --bevel-dark: #00A843;
+  --bevel-inset-light: #00A843;
+  --bevel-inset-dark: #00A843;
+  --bevel-shadow: none;
+  --fg-primary: #D9FFE5;
+  --fg-secondary: #00FF66;
+  --fg-muted: #00D9D9;
+  --accent: #00FF66;
+  --accent-ink: #000000;
+  --osd-green: #FFFF00;
+  --osd-green-bg: rgba(0, 255, 102, 0.12);
+  --r-control: 0px;
+  --r-card: 0px;
+  --r-panel: 0px;
+  --shadow-soft: none;
+}
+
+/* Theme 4: Broadcast Âmbar */
+[data-page-theme="amber-studio"] {
+  --font-ui: "Share Tech Mono", ui-monospace, monospace;
+  --bg: #0A0600;
+  --bg-deep: #060300;
+  --surface: #120900;
+  --surface-card: #170D00;
+  --surface-raised: #291600;
+  --surface-header: #0A0600;
+  --hairline: rgba(245, 158, 11, 0.30);
+  --rim: #F59E0B;
+  --bevel-light: #F59E0B;
+  --bevel-dark: #B45309;
+  --bevel-inset-light: #D97706;
+  --bevel-inset-dark: #B45309;
+  --bevel-shadow: none;
+  --fg-primary: #FEF3C7;
+  --fg-secondary: #FCD34D;
+  --fg-muted: #D99B26;
+  --accent: #FFB000;
+  --accent-ink: #0A0600;
+  --osd-green: #FFB000;
+  --osd-green-bg: rgba(255, 176, 0, 0.14);
+  --r-control: 0px;
+  --r-card: 0px;
+  --r-panel: 0px;
+  --shadow-soft: none;
+}
+
+/* Theme 5: Tube Guide Silver 2006 (Tema Claro) */
+[data-page-theme="tvguide-silver-2006"] {
+  --bg: #DCE5F0;
+  --bg-deep: #D1DFED;
+  --surface: #EAF1F8;
+  --surface-card: #FFFFFF;
+  --surface-raised: #E2ECF7;
+  --surface-header: #F0F5FA;
+  --hairline: rgba(9, 27, 58, 0.14);
+  --rim: #3B6EA5;
+  --bevel-light: #FFFFFF;
+  --bevel-dark: #7B95B2;
+  --bevel-inset-light: #FFFFFF;
+  --bevel-inset-dark: #7B95B2;
+  --bevel-shadow: 0 6px 18px rgba(9, 27, 58, 0.08);
+  --fg-primary: #091B3A;
+  --fg-secondary: #1E3A5F;
+  --fg-muted: #425E82;
+  --accent: #1557B0;
+  --accent-ink: #FFFFFF;
+  --osd-green: #16A34A;
+  --osd-green-bg: rgba(22, 163, 74, 0.12);
+  --r-control: 6px;
+  --r-card: 8px;
+  --r-panel: 10px;
+  --shadow-soft: 0 8px 24px rgba(9, 27, 58, 0.08);
+}
+
+/* Theme 6 (Default Page Theme): VHS Blue Screen */
+[data-page-theme="vhs-blue"] {
+  --font-ui: "Share Tech Mono", ui-monospace, monospace;
+  --bg: #001494;
+  --bg-deep: #000842;
+  --surface: #000C5C;
+  --surface-card: #00107A;
+  --surface-raised: #001AB8;
+  --surface-header: #000842;
+  --hairline: rgba(255, 255, 255, 0.28);
+  --rim: #FFFFFF;
+  --bevel-light: #FFFFFF;
+  --bevel-dark: #000842;
+  --bevel-inset-light: rgba(255, 255, 255, 0.55);
+  --bevel-inset-dark: #000842;
+  --bevel-shadow: none;
+  --fg-primary: #FFFFFF;
+  --fg-secondary: #BFDBFE;
+  --fg-muted: #93C5FD;
+  --accent: #FFFFFF;
+  --accent-ink: #00107A;
+  --osd-green: #FFE600;
+  --osd-green-bg: rgba(255, 230, 0, 0.14);
+  --r-control: 0px;
+  --r-card: 0px;
+  --r-panel: 0px;
+  --shadow-soft: none;
+}
+
+/* Theme 7 (Default Page Theme): Nuvem Brasil 2000 */
+[data-page-theme="sky-brasil-2000"] {
+  --bg: #060A38;
+  --bg-deep: #040729;
+  --surface: #0B1254;
+  --surface-card: #121C6E;
+  --surface-raised: #182580;
+  --surface-header: #101969;
+  --hairline: rgba(199, 210, 254, 0.16);
+  --rim: #8B9CE8;
+  --bevel-light: #8B9CE8;
+  --bevel-dark: #040729;
+  --bevel-inset-light: #4D5EC2;
+  --bevel-inset-dark: #040729;
+  --bevel-shadow: 0 8px 20px rgba(4, 7, 41, 0.48);
+  --fg-primary: #FFFFFF;
+  --fg-secondary: #C7D2FE;
+  --fg-muted: #A5B4FC;
+  --accent: #FACC15;
+  --accent-ink: #060A38;
+  --osd-green: #4ADE80;
+  --osd-green-bg: rgba(74, 222, 128, 0.14);
+  --r-control: 6px;
+  --r-card: 6px;
+  --r-panel: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

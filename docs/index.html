@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-page-theme="sky-brasil-2000">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#060A38" />
+  <title>ArchiveStream · Android TV &amp; Google TV</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <meta name="description" content="Explore a vasta biblioteca pública do Internet Archive no conforto da sua sala pela Android TV e Google TV, com filmes clássicos, animações, shows em VHS, gravações raras, visual personalizável e filtros retrô." />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/stages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo" data-i18n="skip_link">Ir para o conteúdo principal</a>
+
+  <!-- Toast OSD discreto -->
+  <div class="osd-toast" id="osdToast" role="status" aria-live="polite"></div>
+
+  <!-- 0. Barra Superior Silenciosa -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#topo" aria-label="ArchiveStream">
+        <span class="brand-mark" aria-hidden="true">A S</span>
+        <span class="brand-name">ArchiveStream</span>
+        <span class="brand-version">v6.0.0</span>
+      </a>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" class="lang-btn is-active" data-lang="pt" aria-pressed="true">PT</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a class="btn btn-sm btn-primary header-cta" id="headerCta" href="#instalar" data-i18n="nav_cta">Baixar APK</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- 1. Hero Assimétrico + Monitor 16:9 Animado -->
+    <section class="hero" id="topo">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker" data-i18n="hero_kicker">Android TV e Google TV · v6.0.0 · Sem cadastro</p>
+          <h1 class="hero-title" data-i18n="hero_title">A vasta biblioteca do Internet Archive, no conforto da sua sala</h1>
+          <p class="hero-subtitle" data-i18n="hero_subtitle">Explore filmes clássicos, animações, programas de TV, shows em VHS e gravações raras do archive.org direto na Android TV e Google TV, com visual de decodificador personalizável, filtros retrô opcionais e sem cadastro.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" id="heroPrimaryCta" href="#instalar" data-i18n="hero_cta_primary">Baixar APK v6.0.0</a>
+          </div>
+
+          <div class="hero-facts">
+            <span class="hero-fact"><span class="fact-dot" aria-hidden="true"></span><span data-i18n="hero_fact_source">Acervo público do archive.org</span></span>
+            <span class="hero-fact"><span class="fact-dot" aria-hidden="true"></span><span data-i18n="hero_fact_crt">13 filtros retrô e CRT</span></span>
+            <span class="hero-fact"><span class="fact-dot" aria-hidden="true"></span><span data-i18n="hero_fact_themes">30 temas de época</span></span>
+            <span class="hero-fact"><span class="fact-dot" aria-hidden="true"></span><span data-i18n="hero_fact_dpad">Controle remoto D-Pad</span></span>
+          </div>
+        </div>
+
+        <div class="tv-chassis bevel-panel">
+          <div class="tv-screen bevel-inset" id="heroStageScreen" aria-live="off">
+            <div class="hero-tv-root" id="heroTvRoot">
+              <!-- Ato 0: Splash Screen -->
+              <div class="hero-layer hero-splash is-visible" id="heroLayerSplash" data-hero-act="0">
+                <div class="hero-splash-top">
+                  <span class="as-badge-mini">A S</span>
+                  <span class="mono-num">v6.0.0</span>
+                </div>
+                <div class="hero-splash-center">
+                  <div class="wordmark-box">ARCHIVESTREAM</div>
+                  <div class="tuner-segments tuner-segments--cascade" id="heroTunerSegments" aria-hidden="true"></div>
+                </div>
+                <div class="hero-splash-bottom">
+                  <span id="heroSplashMsg">Puxando a grade completa antes da sessão começar…</span>
+                  <span class="mono-num">CH 01 · 16:9</span>
+                </div>
+              </div>
+
+              <!-- Ato 1: Navegando pelo Catálogo (Coleções) -->
+              <div class="hero-layer" id="heroLayerCatalog" data-hero-act="1">
+                <div class="tv-app-shell">
+                  <div class="tv-rail" aria-hidden="true">
+                    <div class="tv-rail-logo">AS</div>
+                    <div class="tv-rail-item is-active" title="Início">
+                      <svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg>
+                    </div>
+                    <div class="tv-rail-item" title="Busca">
+                      <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                    </div>
+                    <div class="tv-rail-item" title="Favoritos">
+                      <svg class="icon" viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                    </div>
+                    <div class="tv-rail-item" title="Histórico">
+                      <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+                    </div>
+                    <div class="tv-rail-item" title="Canais RSS">
+                      <svg class="icon" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg>
+                    </div>
+                    <div class="tv-rail-item" title="Configurações">
+                      <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg>
+                    </div>
+                  </div>
+
+                  <div class="tv-main">
+                    <div class="tv-spotlight">
+                      <div>
+                        <div class="spot-meta" id="heroSpotMeta">CH 01 · Coleção Curada · 142 títulos</div>
+                        <h2 class="spot-title" id="heroSpotTitle">The VHS Vault</h2>
+                        <p class="spot-synopsis" id="heroSpotSynopsis">Filmes cult, terror clássico e gravações raras preservadas em fita. Pressione OK para abrir a coleção.</p>
+                        <span class="spot-action" id="heroSpotAction">OK · Abrir coleção</span>
+                      </div>
+                      <div class="spot-cover">
+                        <span class="spot-cover-tag" id="heroSpotYear">CH 01</span>
+                        <span class="spot-cover-art" id="heroSpotCoverArt">THE VHS VAULT</span>
+                      </div>
+                    </div>
+
+                    <div>
+                      <div class="tv-rail-section-head">
+                        <span class="tv-rail-title" id="heroShelfTitle">Coleções Curadas do Acervo</span>
+                        <div style="display:flex;align-items:center;gap:6px">
+                          <span class="dpad-osd-pill" id="heroKeyPill">D-Pad: →</span>
+                          <span class="tv-rail-badge" id="heroShelfBadge">9 CANAIS</span>
+                        </div>
+                      </div>
+                      <div class="tv-cards-row" id="heroCardsRow">
+                        <div class="tv-card is-focused" data-card="0">
+                          <div class="tv-card-thumb">
+                            <span class="tv-card-year">CH 01</span>
+                            <span class="tv-card-vt">THE VHS VAULT</span>
+                          </div>
+                          <div class="tv-card-footer">The VHS Vault</div>
+                        </div>
+                        <div class="tv-card" data-card="1">
+                          <div class="tv-card-thumb">
+                            <span class="tv-card-year">CH 03</span>
+                            <span class="tv-card-vt">CLASSIC CARTOONS</span>
+                          </div>
+                          <div class="tv-card-footer">Animações Clássicas</div>
+                        </div>
+                        <div class="tv-card" data-card="2">
+                          <div class="tv-card-thumb">
+                            <span class="tv-card-year">CH 05</span>
+                            <span class="tv-card-vt">SCI-FI &amp; TERROR</span>
+                          </div>
+                          <div class="tv-card-footer">Sci-Fi &amp; Terror</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ato 2: Dentro da Coleção selecionada (The VHS Vault) -->
+              <div class="hero-layer hero-collection-screen" id="heroLayerCollection" data-hero-act="2">
+                <div class="hero-col-head">
+                  <div class="j-topbar-left">
+                    <span class="j-back-btn" id="heroColBackLabel">← Início</span>
+                    <span class="hero-col-title" id="heroColTitle">CH 01 · The VHS Vault</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:6px">
+                    <span class="dpad-osd-pill" id="heroColKeyPill">D-Pad: OK</span>
+                    <span class="tv-rail-badge" id="heroColCount">142 TÍTULOS</span>
+                  </div>
+                </div>
+
+                <div class="hero-col-spotlight" id="heroColSpotlight">
+                  <div>
+                    <div class="spot-meta" id="heroColSpotMeta">1968 · George A. Romero · 1h 36m · MP4 720p</div>
+                    <div class="spot-title" id="heroColSpotTitle">Night of the Living Dead</div>
+                    <p class="spot-synopsis" id="heroColSpotSyn">Faixa H.264 pronta e legendas CC selecionadas automaticamente. Pressione OK para assistir agora.</p>
+                  </div>
+                  <span class="spot-action" id="heroColWatchBtn">OK · Assistir agora</span>
+                </div>
+
+                <div class="hero-col-grid" id="heroColGrid">
+                  <div class="tv-card" data-col-card="0">
+                    <div class="tv-card-thumb">
+                      <span class="tv-card-year">1962</span>
+                      <span class="tv-card-vt">CARNIVAL OF SOULS</span>
+                    </div>
+                    <div class="tv-card-footer">Carnival of Souls</div>
+                  </div>
+                  <div class="tv-card is-focused" data-col-card="1">
+                    <div class="tv-card-thumb">
+                      <span class="tv-card-year">1968</span>
+                      <span class="tv-card-vt">NIGHT OF THE LIVING DEAD</span>
+                    </div>
+                    <div class="tv-card-footer">Night of the Living Dead</div>
+                  </div>
+                  <div class="tv-card" data-col-card="2">
+                    <div class="tv-card-thumb">
+                      <span class="tv-card-year">1959</span>
+                      <span class="tv-card-vt">HOUSE ON HAUNTED HILL</span>
+                    </div>
+                    <div class="tv-card-footer">House on Haunted Hill</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ato 3: Tocando Mídia com OSD + CRT -->
+              <div class="hero-layer hero-player-screen" id="heroLayerPlayer" data-hero-act="3">
+                <canvas class="hero-player-canvas" id="heroPlayerCanvas"></canvas>
+                <div class="crt-layer" data-crt="crt-480i"></div>
+                <div class="player-cc-line is-visible" id="heroPlayerCc">Eles estão vindo pegar você, Barbara.</div>
+                <div class="osd-banner">
+                  <div class="osd-top-strip">
+                    <div class="osd-program-info">
+                      <span class="osd-ch-tag">CH 01 · THE VHS VAULT</span>
+                      <span class="osd-title">Night of the Living Dead (1968) · MP4 720p</span>
+                    </div>
+                    <div class="osd-clock-tab">21:40</div>
+                  </div>
+                  <div class="osd-seek-wrap">
+                    <span class="osd-time">00:18:45</span>
+                    <div class="osd-seek-track"><div class="osd-seek-fill j-seek-sweep" id="heroOsdSeek"></div></div>
+                    <span class="osd-time">01:36:00</span>
+                  </div>
+                  <div class="osd-bottom-row">
+                    <div class="osd-ghost-group">
+                      <span class="osd-ghost-pill is-on">PLAY</span>
+                      <span class="osd-ghost-pill is-on" id="heroOsdCcPill">CC: PT</span>
+                      <span class="osd-ghost-pill" id="heroOsdSynPill">+ Sinopse</span>
+                    </div>
+                    <div class="osd-ghost-group">
+                      <span class="osd-ghost-pill">142 itens</span>
+                      <span class="osd-ghost-pill is-on">CRT: 480i</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Static burst -->
+              <div class="tv-static-burst" id="heroStaticBurst" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. O Acervo: Biblioteca de Alexandria Digital & Garimpo Cultural -->
+    <section class="section" id="acervo">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="archive_eyebrow">Preservação &amp; Descoberta</span>
+          <h2 class="section-title" data-i18n="archive_title">Uma Biblioteca de Alexandria digital e um grande bazar de achados para explorar do sofá</h2>
+          <p class="section-subtitle" data-i18n="archive_subtitle">O Internet Archive guarda décadas de cinema, televisão, música e memória coletiva em domínio público. O ArchiveStream transforma esse imenso arquivo em um espaço acolhedor para assistir e garimpar na tela da sala.</p>
+        </div>
+
+        <div class="archive-editorial-grid">
+          <article class="archive-editorial-card bevel-panel">
+            <h3 class="archive-editorial-title" data-i18n="archive_card_1_title">Memória aberta do conhecimento humano</h3>
+            <p class="archive-editorial-body" data-i18n="archive_card_1_body">Enquanto a antiga Biblioteca de Alexandria guardava pergaminhos de uma época em um prédio no Egito, o Internet Archive preserva sites, livros, filmes, músicas, programas de TV e softwares espalhados pela história. O ArchiveStream abre essa estante audiovisual direto na sua TV, sem barreiras nem algoritmos fechados.</p>
+          </article>
+
+          <article class="archive-editorial-card bevel-panel">
+            <h3 class="archive-editorial-title" data-i18n="archive_card_2_title">O prazer de vasculhar e descobrir raridades</h3>
+            <p class="archive-editorial-body" data-i18n="archive_card_2_body">Explorar o archive.org é como entrar em um imenso depósito cultural, sebo ou loja vintage cheia de surpresas. Você caminha entre prateleiras, coleções, décadas e perfis de curadores até encontrar aquela fita VHS, show ao vivo ou filme antigo que parecia perdido no tempo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Grade EPG (14 Estantes Curadas) + Áudio Canvas & Continuar Assistindo -->
+    <section class="section" id="catalogo">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="catalog_eyebrow">Estantes &amp; Exploração</span>
+          <h2 class="section-title" data-i18n="catalog_title">Estantes prontas para começar e um acervo inteiro para vasculhar</h2>
+          <p class="section-subtitle" data-i18n="catalog_subtitle">O ArchiveStream já abre com 14 coleções selecionadas de vídeo e áudio ao vivo como ponto de partida, além de busca aberta em todo o archive.org, player de áudio e histórico de sessão.</p>
+        </div>
+
+        <div class="catalog-split">
+          <div class="epg-table-wrap bevel-panel" id="epgTableWrap">
+            <table class="epg-table">
+              <thead>
+                <tr>
+                  <th data-i18n="catalog_col_ch">Canal</th>
+                  <th data-i18n="catalog_col_name">Seção curada</th>
+                  <th class="epg-id" data-i18n="catalog_col_id">Coleção no archive.org</th>
+                  <th data-i18n="catalog_col_kind">Mídia</th>
+                </tr>
+              </thead>
+              <tbody id="epgTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="extras-stack" id="catalogExtrasStack">
+            <div class="extra-box bevel-panel">
+              <div>
+                <div class="extra-box-head">
+                  <h3 class="extra-box-title">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
+                    <span data-i18n="extras_audio_title">Player de áudio integrado</span>
+                  </h3>
+                </div>
+                <p class="extra-box-desc" data-i18n="extras_audio_desc">Álbuns, shows completos do Live Music Archive e gravações sonoras com lista de faixas navegável pelo controle remoto.</p>
+              </div>
+              <div class="mini-audio-card bevel-inset">
+                <div class="mini-audio-row">
+                  <span>04 · Live at Fillmore East (FLAC)</span>
+                  <span class="mono-num">04:18 / 06:42</span>
+                </div>
+                <canvas class="audio-canvas" id="audioCanvas" aria-hidden="true"></canvas>
+              </div>
+            </div>
+
+            <div class="extra-box bevel-panel">
+              <div>
+                <div class="extra-box-head">
+                  <h3 class="extra-box-title">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+                    <span data-i18n="extras_resume_title">Continuar Assistindo</span>
+                  </h3>
+                </div>
+                <p class="extra-box-desc" data-i18n="extras_resume_desc">Salva automaticamente o ponto exato em que você parou e destaca episódios em andamento na Tela Inicial e no Histórico.</p>
+              </div>
+              <div class="resume-row bevel-inset">
+                <div>
+                  <div class="resume-title">The Lone Ranger · Ep. 03</div>
+                  <div class="resume-meta" id="resumeMetaLabel">Retomar de 14:22</div>
+                </div>
+                <span class="keycap">OK</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Jornadas do Usuário Animadas -->
+    <section class="section" id="jornadas">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="journeys_eyebrow">Na prática, direto do sofá</span>
+          <h2 class="section-title" data-i18n="journeys_title">Da estante ao filme rodando, no seu ritmo</h2>
+          <p class="section-subtitle" data-i18n="journeys_subtitle">Caminhe pelas coleções, filtre achados por década ou assunto, monte sua própria programação com favoritos e canais RSS ou use o celular no Wi-Fi quando quiser enviar um link ou busca.</p>
+        </div>
+
+        <div class="journey-grid" id="journeyGrid"></div>
+      </div>
+
+      <!-- Modal Theater para expandir qualquer jornada -->
+      <dialog class="theater-dialog" id="journeyModal" aria-labelledby="modalJourneyTitle">
+        <div class="theater-dialog-inner">
+          <div class="theater-dialog-head">
+            <div>
+              <span class="journey-card-kicker" id="modalJourneyKicker">01 · Do sofá ao play</span>
+              <h3 class="journey-card-title" id="modalJourneyTitle">Escolha na estante e aperte OK</h3>
+              <p class="journey-card-desc" id="modalJourneyDesc"></p>
+            </div>
+            <button type="button" class="btn btn-quiet" id="closeJourneyModalBtn" data-i18n="journeys_close">Fechar</button>
+          </div>
+
+          <div class="tv-screen bevel-inset">
+            <div class="journey-tv-root" id="modalJourneyStage"></div>
+            <div class="tv-static-burst" id="modalStaticBurst" aria-hidden="true"></div>
+            <div class="stage-progress" aria-hidden="true"><div class="stage-progress-fill" id="modalPhaseFill"></div></div>
+          </div>
+
+          <div class="journey-step-pills" id="modalStepPills"></div>
+
+          <div class="journey-pill-caption">
+            <span id="modalStepCaption"></span>
+            <span class="keycap" id="modalStepKey">→</span>
+          </div>
+
+          <div class="stage-bar" style="margin-top:0;justify-content:flex-end">
+            <div class="stage-controls">
+              <button type="button" class="btn btn-quiet" id="modalPlayPauseBtn" data-i18n="hero_btn_pause">Pausar</button>
+              <button type="button" class="btn btn-quiet" id="modalReplayBtn" data-i18n="hero_btn_replay">Reiniciar</button>
+            </div>
+          </div>
+        </div>
+      </dialog>
+    </section>
+
+    <!-- 5. Funcionalidades de Destaque — Player de Sala & 13 Filtros Retrô -->
+    <section class="section" id="funcionalidades">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="crt_eyebrow">Player de Sala &amp; Filtros Retrô</span>
+          <h2 class="section-title" data-i18n="crt_title">Player clássico de decodificador e 13 filtros retrô ao vivo</h2>
+          <p class="section-subtitle" data-i18n="crt_subtitle">Assista com seleção automática da melhor faixa MP4, legendas CC, sinopse flutuante e playlist de episódios. Quando quiser entrar no clima de época, escolha entre 13 filtros retrô e CRT em 3 intensidades.</p>
+        </div>
+
+        <div class="crt-layout">
+          <div class="crt-stage-col" id="crtStageCol">
+            <div class="tv-chassis bevel-panel">
+              <div class="tv-screen bevel-inset">
+                <div class="player-stage" id="playerStage">
+                  <canvas class="player-canvas" id="playerCanvas"></canvas>
+
+                  <!-- Camada de Filtro Retrô dinâmica -->
+                  <div class="crt-layer" id="crtLayer" data-crt="crt-480i" data-crt-intensity="medium"></div>
+                  <div class="tv-static-burst" id="playerStaticBurst" aria-hidden="true"></div>
+
+                  <!-- Selo PAUSE discreto -->
+                  <div class="player-pause-stamp" id="playerPauseStamp">PAUSE</div>
+
+                  <!-- OSD Verde de Volume -->
+                  <div class="retro-vol-osd" id="retroVolOsd" aria-hidden="true">
+                    <div class="retro-vol-label" id="retroVolLabel">VOLUME  18</div>
+                    <div class="retro-vol-bars" id="retroVolBars"></div>
+                  </div>
+
+                  <!-- Legenda CC -->
+                  <div class="player-cc-line is-visible" id="playerCcLine">Eles estão vindo pegar você, Barbara.</div>
+
+                  <!-- Sinopse Flutuante -->
+                  <div class="player-synopsis-card" id="playerSynopsisCard">
+                    <div class="player-synopsis-title" id="playerSynopsisTitle">Night of the Living Dead (1968)</div>
+                    <p class="player-synopsis-body" id="playerSynopsisText">Clássico de George A. Romero em domínio público no acervo The VHS Vault. Faixas MP4 H.264 e legendas selecionáveis no player.</p>
+                  </div>
+
+                  <!-- Gaveta Lateral Playlist -->
+                  <div class="player-playlist-drawer" id="playerPlaylistDrawer">
+                    <div class="playlist-head">
+                      <span>PLAYLIST · 02/12</span>
+                      <span id="playlistAutoplayBadge">A SEGUIR: ON</span>
+                    </div>
+                    <div class="playlist-item"><span>01 · Carnival of Souls</span><span class="mono-num">78m</span></div>
+                    <div class="playlist-item is-playing"><span>02 · Night of the Living Dead</span><span class="mono-num">TOCANDO</span></div>
+                    <div class="playlist-item"><span>03 · House on Haunted Hill</span><span class="mono-num">75m</span></div>
+                    <div class="playlist-item"><span>04 · The Little Shop of Horrors</span><span class="mono-num">72m</span></div>
+                  </div>
+
+                  <!-- Barra OSD Estilo Decodificador -->
+                  <div class="osd-banner" id="playerOsdBanner">
+                    <div class="osd-top-strip">
+                      <div class="osd-program-info">
+                        <span class="osd-ch-tag" id="osdChTag">CH 04 · THE VHS VAULT</span>
+                        <span class="osd-title" id="osdTitle">Night of the Living Dead (1968) · MP4 720p</span>
+                      </div>
+                      <div class="osd-clock-tab" id="playerClockTab">21:40</div>
+                    </div>
+                    <div class="osd-seek-wrap">
+                      <span class="osd-time" id="playerTimeCurrent">00:38:12</span>
+                      <div class="osd-seek-track"><div class="osd-seek-fill" id="playerSeekFill"></div></div>
+                      <span class="osd-time" id="playerTimeTotal">01:36:00</span>
+                    </div>
+                    <div class="osd-bottom-row">
+                      <div class="osd-ghost-group">
+                        <span class="osd-ghost-pill is-on" id="osdPillPlay">PLAY</span>
+                        <span class="osd-ghost-pill is-on" id="osdPillCc">CC: PT</span>
+                        <span class="osd-ghost-pill" id="osdPillSyn">+ Sinopse</span>
+                      </div>
+                      <div class="osd-ghost-group">
+                        <span class="osd-ghost-pill" id="osdPillPl">Playlist 02/12</span>
+                        <span class="osd-ghost-pill is-on" id="osdPillCrt">Filtro: 90s CRT</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="stage-bar">
+                <div class="stage-controls">
+                  <button type="button" class="btn btn-quiet" id="btnPlayerRew" data-i18n="crt_rew">-15s</button>
+                  <button type="button" class="btn btn-quiet is-active" id="btnPlayerPlayPause" data-i18n="hero_btn_pause">Pausar</button>
+                  <button type="button" class="btn btn-quiet" id="btnPlayerFf" data-i18n="crt_ff">+15s</button>
+                </div>
+                <div class="stage-controls">
+                  <button type="button" class="btn btn-quiet" id="btnVolDown">VOL -</button>
+                  <button type="button" class="btn btn-quiet" id="btnVolUp">VOL +</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="crt-deck bevel-panel">
+              <div>
+                <div class="panel-sublabel" data-i18n="crt_ch_label">Canal de demonstração ao vivo</div>
+                <div class="crt-channel-pills" id="crtChannelPills"></div>
+              </div>
+
+              <div>
+                <div class="panel-sublabel" data-i18n="crt_osd_heading">Controles da barra OSD</div>
+                <div class="osd-toggles">
+                  <button type="button" class="btn btn-quiet is-active" id="btnToggleOsd" data-i18n="crt_toggle_osd">Barra OSD</button>
+                  <button type="button" class="btn btn-quiet is-active" id="btnToggleCc" data-i18n="crt_toggle_cc">Legendas CC</button>
+                  <button type="button" class="btn btn-quiet" id="btnToggleSynopsis" data-i18n="crt_toggle_synopsis">+ Sinopse</button>
+                  <button type="button" class="btn btn-quiet" id="btnTogglePlaylist" data-i18n="crt_toggle_playlist">Playlist 02/12</button>
+                  <button type="button" class="btn btn-quiet is-active" id="btnToggleClock" data-i18n="crt_toggle_clock">Relógio</button>
+                  <button type="button" class="btn btn-quiet" id="btnTriggerVol" data-i18n="crt_toggle_volume">Testar Volume OSD</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="crt-panel bevel-panel" id="crtPanelCol">
+            <div>
+              <div class="panel-sublabel" data-i18n="crt_modes_heading">Escolha o filtro retrô (13 modos)</div>
+              <div class="crt-mode-grid" id="crtModeGrid"></div>
+              <p class="crt-mode-desc" id="crtModeDesc"></p>
+
+              <div class="crt-intensity-block">
+                <div class="panel-sublabel" data-i18n="crt_intensity_heading">Intensidade do filtro</div>
+                <div class="crt-intensity-row" id="crtIntensityRow" role="group" aria-label="Intensidade do filtro"></div>
+              </div>
+            </div>
+
+            <p class="osd-note" data-i18n="crt_note_pause">Quando a barra OSD oculta com o vídeo pausado, apenas um selo PAUSE discreto permanece no canto superior direito.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Estúdio Interativo dos 30 Temas & 6 Splashes -->
+    <section class="section" id="temas">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="themes_eyebrow">Atmosfera Opcional</span>
+          <h2 class="section-title" data-i18n="themes_title">30 temas de época e 6 aberturas para vestir a sua sala</h2>
+          <p class="section-subtitle" data-i18n="themes_subtitle">Do decodificador de TV a cabo dos anos 90 ao Teletexto, VHS e sistemas clássicos, cada tema transforma paleta, cantos, selo de firmware e tela de abertura, incluindo 4 temas claros de alta leitura.</p>
+        </div>
+
+        <div class="studio-preview-row">
+          <div class="tv-chassis bevel-panel">
+            <div class="tv-screen bevel-inset">
+              <div class="studio-stage" id="studioStage" data-studio-mode="ui">
+                <div class="studio-ui-layer" id="studioUiLayer"></div>
+                <div class="studio-splash-layer" id="studioSplashLayer"></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="studio-inspector bevel-panel">
+            <div>
+              <span class="studio-inspector-fw mono-num" id="studioSelectedFw">NUVEM BRASIL • 2000</span>
+              <h3 class="studio-inspector-title" id="studioSelectedName">Nuvem Brasil 2000</h3>
+            </div>
+
+            <div>
+              <div class="panel-sublabel" data-i18n="themes_palette_label">Paleta real do tema</div>
+              <div class="studio-palette-bar" id="studioPaletteBar"></div>
+            </div>
+
+            <div>
+              <div class="panel-sublabel" data-i18n="themes_specs_label">Especificações do decodificador</div>
+              <div class="studio-meta-specs" id="studioSelectedSpecs"></div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="themes-filters" id="themeFamilyFilters" role="tablist" aria-label="Famílias de temas"></div>
+
+        <div class="theme-grid-open" id="themeListBox"></div>
+      </div>
+    </section>
+
+    <!-- 7. Privacidade & Leveza -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="pillars_eyebrow">Feito para a sala de estar</span>
+          <h2 class="section-title" data-i18n="pillars_title">Acesso direto ao acervo, sem cadastro e leve em qualquer TV Box</h2>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-item">
+            <div class="pillar-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <h3 class="pillar-title" data-i18n="pillar_1_title">Direto do archive.org, sem anúncios</h3>
+            <p class="pillar-desc" data-i18n="pillar_1_desc">O aplicativo conversa diretamente com o acervo público do Internet Archive, sem intermediários, anúncios ou rastreamento.</p>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </div>
+            <h3 class="pillar-title" data-i18n="pillar_2_title">Favoritos sem senha</h3>
+            <p class="pillar-desc" data-i18n="pillar_2_desc">Informe apenas seu @username público para acompanhar seus favoritos do archive.org junto das listas salvas na própria TV.</p>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>
+            </div>
+            <h3 class="pillar-title" data-i18n="pillar_3_title">Leve em TV Boxes de entrada</h3>
+            <p class="pillar-desc" data-i18n="pillar_3_desc">Interface nativa para Android TV, carregamento leve de capas e filtros de scanlines pensados para manter o vídeo fluido.</p>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
+            </div>
+            <h3 class="pillar-title" data-i18n="pillar_4_title">Bilíngue em 1 toque</h3>
+            <p class="pillar-desc" data-i18n="pillar_4_desc">Inglês padrão e Português automático pelo sistema, com seletor instantâneo nas Configurações sincronizado ao controle pelo celular.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Instalação na Android TV / Google TV (GitHub + AFTVnews Downloader) -->
+    <section class="section" id="instalar">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="install_eyebrow">Instalação na TV</span>
+          <h2 class="section-title" data-i18n="install_title">Instale direto na Android TV ou Google TV</h2>
+          <p class="section-subtitle" data-i18n="install_subtitle">Escolha baixar o pacote APK pelo GitHub Releases ou digite o código curto no aplicativo Downloader diretamente pela TV Box.</p>
+        </div>
+
+        <div class="install-grid">
+          <div class="install-card bevel-panel">
+            <div>
+              <h3 class="install-card-title" data-i18n="install_github_title">Baixar APK pelo GitHub</h3>
+              <p class="install-card-desc" data-i18n="install_github_desc">Ideal para instalar via gerenciador de arquivos ou pendrive na sua Android TV / Google TV.</p>
+              <div class="install-meta" data-i18n="install_github_meta">Versão v6.0.0 · Android 8.0+ (API 26) · Sem cadastro</div>
+            </div>
+            <div>
+              <a class="btn btn-primary" id="githubDownloadBtn" href="#instalar" aria-disabled="true" data-i18n="install_github_btn_soon">Link do GitHub Releases em breve</a>
+              <p class="install-hint" id="githubDownloadHint" data-i18n="install_github_hint_soon">O link oficial do repositório será publicado aqui em breve.</p>
+            </div>
+          </div>
+
+          <div class="install-card bevel-panel">
+            <div>
+              <h3 class="install-card-title" data-i18n="install_aftv_title">Baixar direto pela TV Box (Downloader)</h3>
+              <p class="install-card-desc" data-i18n="install_aftv_desc">Use o aplicativo Downloader da AFTVnews na sua TV para baixar o APK digitando apenas um código numérico no controle remoto.</p>
+
+              <div class="aftv-code-box bevel-inset">
+                <div>
+                  <div class="aftv-code-label" data-i18n="install_aftv_code_label">Código Downloader (go.aftvnews.com)</div>
+                  <div class="aftv-code-value is-placeholder" id="aftvCodeValue" data-i18n="install_aftv_code_soon">Em breve</div>
+                </div>
+                <button type="button" class="btn btn-sm btn-secondary" id="copyAftvBtn" disabled data-i18n="install_aftv_copy">Copiar código</button>
+              </div>
+            </div>
+
+            <ol class="aftv-steps">
+              <li data-i18n="install_aftv_step_1">1. Abra o app Downloader na sua Android TV ou Google TV</li>
+              <li data-i18n="install_aftv_step_2">2. Digite o código acima no campo de URL (atalho go.aftvnews.com)</li>
+              <li data-i18n="install_aftv_step_3">3. Confirme o download e autorize a instalação do APK</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="install-req" data-i18n="install_req_line">Requisitos: Android TV ou Google TV (Android 8.0+) · Controle remoto D-Pad · Conexão Wi-Fi · Zero cadastro</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. Rodapé Broadcast Sign-Off + Fastext EPG -->
+  <footer class="site-footer">
+    <div class="smpte-bar" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="container footer-fastext">
+      <div class="fastext-links">
+        <a class="fastext-link" href="#acervo"><span class="fastext-dot fastext-dot--red" aria-hidden="true"></span><span data-i18n="nav_archive">O Acervo</span></a>
+        <a class="fastext-link" href="#catalogo"><span class="fastext-dot fastext-dot--green" aria-hidden="true"></span><span data-i18n="nav_catalog">Estantes</span></a>
+        <a class="fastext-link" href="#funcionalidades"><span class="fastext-dot fastext-dot--yellow" aria-hidden="true"></span><span data-i18n="nav_features">Player e Filtros</span></a>
+        <a class="fastext-link" href="#instalar"><span class="fastext-dot fastext-dot--blue" aria-hidden="true"></span><span data-i18n="nav_install">Instalar</span></a>
+      </div>
+    </div>
+
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-wordmark">ARCHIVESTREAM</span>
+        <p class="footer-disclaimer" data-i18n="footer_disclaimer">Projeto pessoal de código aberto (MIT) para Android TV que acessa o acervo público do Internet Archive (archive.org). Não possuo nenhum dos arquivos exibidos, não monetizo o aplicativo e não aceito doações. Se desejar doar, apoie diretamente o Internet Archive.</p>
+      </div>
+
+      <div class="footer-links-col">
+        <span class="footer-links-title" data-i18n="footer_docs_title">Documentação do projeto</span>
+        <a href="https://github.com/joao-name/ArchiveStream" target="_blank" rel="noopener noreferrer" data-i18n="footer_doc_github">Código-fonte no GitHub</a>
+        <a href="https://archive.org/donate" target="_blank" rel="noopener noreferrer" data-i18n="footer_doc_donate">Doe para o Internet Archive</a>
+        <a href="en/CHANGELOG.md" data-i18n="footer_doc_changelog">Changelog (EN)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="scripts/data.js"></script>
+  <script defer src="scripts/stages.js"></script>
+  <script defer src="scripts/main.js"></script>
+</body>
+</html>

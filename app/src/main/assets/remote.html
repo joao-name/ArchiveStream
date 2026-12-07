@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#020817" />
+<title>ARCHIVESTREAM IR — Remote Control</title>
+<style>
+  :root {
+    --bg: #020817;
+    --panel-top: #0B265C;
+    --panel-bottom: #051330;
+    --btn-top: #1D4E9E;
+    --btn-bottom: #0A224D;
+    --bevel-light: #60A5FA;
+    --bevel-dark: #041028;
+    --rim: #4C82D6;
+    --fg: #E8F1FF;
+    --fg-sec: #7DD3FC;
+    --accent: #FACC15;
+    --accent-ink: #04122E;
+    --osd-green: #4ADE80;
+    --coral: #EF4444;
+    --radius: 8px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  body.mono {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+
+  /* Chassi físico preenchendo a tela sem esticar os botões */
+  .remote-chassis {
+    width: 100%;
+    max-width: 460px;
+    min-height: 100dvh;
+    background: linear-gradient(180deg, var(--panel-top) 0%, var(--panel-bottom) 100%);
+    border-left: 2px solid var(--rim);
+    border-right: 2px solid var(--rim);
+    padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  .remote-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--rim);
+    flex-shrink: 0;
+  }
+
+  .brand-col {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ir-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: var(--fg);
+  }
+
+  .ir-led {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #8B1D1D;
+    border: 1.5px solid #FF6B6B;
+    flex-shrink: 0;
+    transition: transform 80ms ease, background 80ms ease;
+  }
+
+  .ir-led.pulse {
+    background: #FF3B3B;
+    transform: scale(1.18);
+  }
+
+  .status-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--osd-green);
+    flex-shrink: 0;
+  }
+
+  .status-dot.offline {
+    background: var(--coral);
+  }
+
+  .firmware-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: var(--fg-sec);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tools-trigger {
+    flex-shrink: 0;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--rim);
+    background: var(--bg);
+    color: var(--fg);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: transform 60ms ease, filter 80ms ease;
+  }
+
+  .tools-trigger:active {
+    transform: scale(0.96);
+    filter: brightness(1.15);
+  }
+
+  .tools-trigger svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+
+  /* Grupos físicos com proporções reais de controle remoto IR */
+  .nav-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+  }
+
+  .media-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+  }
+
+  .dpad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+  }
+
+  .color-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  /* Botão base (Cabo 3D / Broadcast — altura física fixa) */
+  .rbtn {
+    position: relative;
+    width: 100%;
+    height: 48px;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--bevel-light);
+    border-bottom-color: var(--bevel-dark);
+    border-right-color: var(--bevel-dark);
+    background: linear-gradient(180deg, var(--btn-top) 0%, var(--btn-bottom) 100%);
+    color: var(--fg);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transition: transform 60ms ease, filter 80ms ease;
+    overflow: hidden;
+  }
+
+  .rbtn.sm {
+    height: 38px;
+    font-size: 11px;
+  }
+
+  .rbtn:active {
+    transform: translateY(1.5px) scale(0.97);
+    filter: brightness(1.15);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
+  }
+
+  .rbtn.ok-btn {
+    color: var(--accent);
+    font-size: 16px;
+    border-color: var(--accent);
+  }
+
+  .rbtn.play-btn {
+    color: var(--osd-green);
+    font-size: 14px;
+  }
+
+  .rbtn.arrow-btn {
+    font-size: 18px;
+  }
+
+  /* Estilo Frutiger Aero / Aqua / WMP9 / Y2K */
+  body.style-aero-gloss .rbtn {
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.72);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.26), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+  }
+
+  body.style-aero-gloss .rbtn::before {
+    content: "";
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    top: 2px;
+    height: 44%;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.06) 100%);
+    pointer-events: none;
+  }
+
+  /* Estilo Win95 / MPC-HC (chanfro 3D Win32 reto) */
+  body.style-win32-bevel .tools-trigger,
+  body.style-win32-bevel .modal-card,
+  body.style-win32-bevel .rbtn,
+  body.style-win32-bevel .cbtn {
+    border-radius: 0 !important;
+  }
+
+  body.style-win32-bevel .rbtn,
+  body.style-win32-bevel .tools-trigger {
+    background: var(--btn-top);
+    border-top: 2px solid #FFFFFF;
+    border-left: 2px solid #FFFFFF;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+    box-shadow: inset -1px -1px 0 #808080;
+  }
+
+  body.style-win32-bevel .rbtn:active,
+  body.style-win32-bevel .tools-trigger:active {
+    transform: none;
+    border-top: 2px solid #404040;
+    border-left: 2px solid #404040;
+    border-right: 2px solid #FFFFFF;
+    border-bottom: 2px solid #FFFFFF;
+    box-shadow: none;
+  }
+
+  body.style-win32-bevel .rbtn.ok-btn,
+  body.style-win32-bevel .rbtn.play-btn {
+    color: var(--fg);
+  }
+
+  /* Estilo Teletexto P100 / VHS Blue / Broadcast Âmbar (flat 0px) */
+  body.style-flat-crt .tools-trigger,
+  body.style-flat-crt .modal-card,
+  body.style-flat-crt .rbtn,
+  body.style-flat-crt .cbtn {
+    border-radius: 0 !important;
+  }
+
+  body.style-flat-crt .remote-chassis {
+    background: var(--bg);
+  }
+
+  body.style-flat-crt .rbtn {
+    background: var(--panel-bottom);
+    border: 2px solid var(--rim);
+    box-shadow: none;
+    color: var(--fg);
+  }
+
+  body.style-flat-crt .rbtn:active {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  /* 4 Teclas Coloridas Clássicas (Teletexto / TV a Cabo) */
+  .cbtn {
+    width: 100%;
+    height: 36px;
+    border-radius: 6px;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  }
+
+  .cbtn:active { transform: scale(0.95); }
+  .c-red { background: #DC2626; }
+  .c-green { background: #16A34A; }
+  .c-yellow { background: #EAB308; color: #111827; text-shadow: none; }
+  .c-blue { background: #0284C7; }
+
+  /* Toast flutuante sem reservar espaço fixo */
+  .toast {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: max(18px, calc(env(safe-area-inset-bottom) + 8px));
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--accent);
+    background: var(--bg);
+    color: var(--fg);
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 140ms ease, transform 140ms ease;
+    z-index: 30;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Modal nativo de Opções (Busca / RSS / @user / Backup .json) */
+  dialog.tools-modal {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    width: min(100vw - 24px, 440px);
+    max-width: 440px;
+    color: var(--fg);
+  }
+
+  dialog.tools-modal::backdrop {
+    background: rgba(0, 0, 0, 0.72);
+  }
+
+  .modal-card {
+    background: linear-gradient(180deg, var(--panel-top), var(--panel-bottom));
+    border: 2px solid var(--rim);
+    border-radius: calc(var(--radius) + 4px);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rim);
+  }
+
+  .modal-title {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: var(--accent);
+  }
+
+  .modal-close {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--rim);
+    background: var(--bg);
+    color: var(--fg);
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: var(--fg-sec);
+  }
+
+  .modal-section input[type="text"] {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--rim);
+    background: var(--bg);
+    color: var(--fg);
+    font-size: 15px;
+    outline: none;
+    user-select: text;
+  }
+
+  .modal-section input[type="text"]:focus {
+    border-color: var(--accent);
+  }
+
+  .input-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .input-actions .rbtn,
+  .backup-actions .rbtn {
+    height: 42px;
+    font-size: 11px;
+  }
+
+  .modal-divider {
+    height: 1px;
+    background: var(--rim);
+    opacity: 0.55;
+  }
+
+  .backup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .backup-mode {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--fg-sec);
+  }
+
+  .backup-mode select {
+    background: var(--bg);
+    color: var(--fg);
+    border: 1.5px solid var(--rim);
+    border-radius: calc(var(--radius) * 0.6);
+    padding: 4px 8px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    outline: none;
+  }
+
+  .backup-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .backup-btn {
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  .backup-btn svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body class="style-cable-3d">
+  <main class="remote-chassis">
+    <header class="remote-header">
+      <div class="brand-col">
+        <div class="ir-brand">
+          <span id="irLed" class="ir-led"></span>
+          <span>ARCHIVESTREAM IR</span>
+        </div>
+        <div class="status-line">
+          <span id="statusDot" class="status-dot"></span>
+          <span id="firmwareTag" class="firmware-tag">CONNECTED · DIGITAL BOX</span>
+        </div>
+      </div>
+
+      <button class="tools-trigger" type="button" onclick="openToolsModal()" data-i18n-aria="ariaTools" aria-label="Open search, RSS, user, and backup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="6" x2="20" y2="6"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="18" x2="14" y2="18"/>
+          <circle cx="18" cy="18" r="2.2"/>
+        </svg>
+        <span data-i18n="btnOptions">OPTIONS</span>
+      </button>
+    </header>
+
+    <!-- Primary Shortcuts -->
+    <section class="nav-row" data-i18n-aria="ariaQuickNav" aria-label="Quick navigation">
+      <button class="rbtn sm" type="button" onclick="sendCmd('NAV_HOME')" data-i18n="btnHome">HOME</button>
+      <button class="rbtn sm" type="button" onclick="sendCmd('NAV_SEARCH')" data-i18n="btnSearch">SEARCH</button>
+      <button class="rbtn sm" type="button" onclick="sendCmd('CYCLE_THEME')" data-i18n="btnTheme">THEME</button>
+    </section>
+
+    <!-- Volume & Media -->
+    <section class="media-grid" data-i18n-aria="ariaMedia" aria-label="Volume and playback">
+      <button class="rbtn" type="button" onclick="sendCmd('VOL_DOWN')">VOL -</button>
+      <button class="rbtn" type="button" onclick="sendCmd('MUTE')">MUTE</button>
+      <button class="rbtn" type="button" onclick="sendCmd('VOL_UP')">VOL +</button>
+
+      <button class="rbtn" type="button" onclick="sendCmd('REWIND')">-10s</button>
+      <button class="rbtn play-btn" type="button" onclick="sendCmd('PLAY_PAUSE')">PLAY</button>
+      <button class="rbtn" type="button" onclick="sendCmd('FORWARD')">+10s</button>
+
+      <button class="rbtn" type="button" onclick="sendCmd('PREV')" data-i18n="btnPrev">PREV</button>
+      <button class="rbtn" type="button" onclick="sendCmd('CYCLE_SCANLINE')">CRT</button>
+      <button class="rbtn" type="button" onclick="sendCmd('NEXT')" data-i18n="btnNext">NEXT</button>
+    </section>
+
+    <!-- Directional D-Pad -->
+    <section class="dpad-grid" data-i18n-aria="ariaDpad" aria-label="Directional pad">
+      <div></div>
+      <button class="rbtn arrow-btn" type="button" onclick="sendCmd('DPAD_UP')" data-i18n-aria="ariaUp" aria-label="Up">▲</button>
+      <div></div>
+
+      <button class="rbtn arrow-btn" type="button" onclick="sendCmd('DPAD_LEFT')" data-i18n-aria="ariaLeft" aria-label="Left">◀</button>
+      <button class="rbtn ok-btn" type="button" onclick="sendCmd('OK')">OK</button>
+      <button class="rbtn arrow-btn" type="button" onclick="sendCmd('DPAD_RIGHT')" data-i18n-aria="ariaRight" aria-label="Right">▶</button>
+
+      <button class="rbtn sm" type="button" onclick="sendCmd('BACK')" data-i18n="btnBack">BACK</button>
+      <button class="rbtn arrow-btn" type="button" onclick="sendCmd('DPAD_DOWN')" data-i18n-aria="ariaDown" aria-label="Down">▼</button>
+      <button class="rbtn sm" type="button" onclick="openToolsModal()" data-i18n-aria="ariaTools" data-i18n="btnOptions" aria-label="Open search, RSS, user, and backup">OPTIONS</button>
+    </section>
+
+    <!-- 4 Classic Color Keys -->
+    <section class="color-row" data-i18n-aria="ariaColors" aria-label="Color shortcuts">
+      <button class="cbtn c-red" type="button" onclick="sendCmd('NAV_FAVORITES')">FAVS</button>
+      <button class="cbtn c-green" type="button" onclick="sendCmd('NAV_HISTORY')">HIST</button>
+      <button class="cbtn c-yellow" type="button" onclick="sendCmd('NAV_RSS')">RSS</button>
+      <button class="cbtn c-blue" type="button" onclick="sendCmd('NAV_SETTINGS')" data-i18n="btnConfig">SETTINGS</button>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Options Modal: Search / Link / RSS / @user + Backup (.json) -->
+  <dialog id="toolsModal" class="tools-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title" data-i18n="modalTitle">OPTIONS &amp; BACKUP</span>
+        <button class="modal-close" type="button" onclick="closeToolsModal()" data-i18n-aria="ariaClose" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-section">
+        <span class="section-label" data-i18n="sendToTv">SEND TO TV</span>
+        <input id="remoteInput" type="text" data-i18n-placeholder="inputPlaceholder" placeholder="Search movie, archive.org link, RSS or @user…" autocomplete="off" />
+        <div class="input-actions">
+          <button class="rbtn sm" type="button" onclick="sendText('search')" data-i18n="btnModalSearch">SEARCH</button>
+          <button class="rbtn sm" type="button" onclick="sendText('rss')" data-i18n="btnAddRss">ADD RSS</button>
+          <button class="rbtn sm" type="button" onclick="sendText('username')">@USER</button>
+        </div>
+      </div>
+
+      <div class="modal-divider"></div>
+
+      <div class="modal-section">
+        <div class="backup-header">
+          <span class="section-label">BACKUP (.JSON)</span>
+          <label class="backup-mode" for="backupMode">
+            <span data-i18n="modeLabel">Mode:</span>
+            <select id="backupMode">
+              <option value="merge" selected data-i18n="modeMerge">Merge</option>
+              <option value="replace" data-i18n="modeReplace">Replace all</option>
+            </select>
+          </label>
+        </div>
+        <div class="backup-actions">
+          <button class="rbtn sm backup-btn" type="button" onclick="exportBackup()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span data-i18n="btnExport">EXPORT</span>
+          </button>
+          <button class="rbtn sm backup-btn" type="button" onclick="triggerImportBackup()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <span data-i18n="btnImport">IMPORT</span>
+          </button>
+        </div>
+        <input id="backupFileInput" type="file" accept=".json,application/json" style="display:none" />
+      </div>
+    </div>
+  </dialog>
+
+<script>
+  const I18N = {
+    en: {
+      pageTitle: "ARCHIVESTREAM IR — Remote Control",
+      connectedPrefix: "CONNECTED · ",
+      disconnected: "DISCONNECTED FROM TV",
+      btnOptions: "OPTIONS",
+      btnHome: "HOME",
+      btnSearch: "SEARCH",
+      btnTheme: "THEME",
+      btnPrev: "PREV",
+      btnNext: "NEXT",
+      btnBack: "BACK",
+      btnConfig: "SETTINGS",
+      modalTitle: "OPTIONS & BACKUP",
+      sendToTv: "SEND TO TV",
+      inputPlaceholder: "Search movie, archive.org link, RSS or @user…",
+      btnModalSearch: "SEARCH",
+      btnAddRss: "ADD RSS",
+      modeLabel: "Mode:",
+      modeMerge: "Merge",
+      modeReplace: "Replace all",
+      btnExport: "EXPORT",
+      btnImport: "IMPORT",
+      ariaTools: "Open search, RSS, user, and backup",
+      ariaQuickNav: "Quick navigation",
+      ariaMedia: "Volume and playback",
+      ariaDpad: "Directional pad",
+      ariaColors: "Color shortcuts",
+      ariaUp: "Up",
+      ariaDown: "Down",
+      ariaLeft: "Left",
+      ariaRight: "Right",
+      ariaClose: "Close",
+      toastOffline: "No connection to TV.",
+      toastEmptyInput: "Type something before sending.",
+      toastSent: "Sent to TV.",
+      toastSendFail: "Failed to send.",
+      toastSendErr: "Error sending to TV.",
+      toastGeneratingBackup: "Generating TV backup…",
+      toastBackupDownloaded: ".json backup downloaded to phone.",
+      toastBackupExportFail: "Could not export TV backup.",
+      toastImportingBackup: "Sending backup to TV…",
+      toastBackupRestored: "Backup restored on TV.",
+      toastBackupInvalid: "Invalid file.",
+      toastBackupImportErr: "Error sending backup to TV."
+    },
+    pt: {
+      pageTitle: "ARCHIVESTREAM IR — Controle Remoto",
+      connectedPrefix: "CONECTADO · ",
+      disconnected: "DESCONECTADO DA TV",
+      btnOptions: "OPÇÕES",
+      btnHome: "INÍCIO",
+      btnSearch: "BUSCA",
+      btnTheme: "TEMA",
+      btnPrev: "ANT",
+      btnNext: "PRÓX",
+      btnBack: "VOLTAR",
+      btnConfig: "CONFIG",
+      modalTitle: "OPÇÕES & BACKUP",
+      sendToTv: "ENVIAR PARA A TV",
+      inputPlaceholder: "Buscar filme, link archive.org, RSS ou @user…",
+      btnModalSearch: "BUSCAR",
+      btnAddRss: "ADD RSS",
+      modeLabel: "Modo:",
+      modeMerge: "Mesclar",
+      modeReplace: "Substituir tudo",
+      btnExport: "EXPORTAR",
+      btnImport: "IMPORTAR",
+      ariaTools: "Abrir busca, RSS, usuário e backup",
+      ariaQuickNav: "Navegação rápida",
+      ariaMedia: "Volume e reprodução",
+      ariaDpad: "Controle direcional",
+      ariaColors: "Atalhos coloridos",
+      ariaUp: "Cima",
+      ariaDown: "Baixo",
+      ariaLeft: "Esquerda",
+      ariaRight: "Direita",
+      ariaClose: "Fechar",
+      toastOffline: "Sem conexão com a TV.",
+      toastEmptyInput: "Digite algo antes de enviar.",
+      toastSent: "Enviado para a TV.",
+      toastSendFail: "Falha ao enviar.",
+      toastSendErr: "Erro ao enviar para a TV.",
+      toastGeneratingBackup: "Gerando backup da TV…",
+      toastBackupDownloaded: "Backup .json baixado no celular.",
+      toastBackupExportFail: "Não foi possível exportar o backup da TV.",
+      toastImportingBackup: "Enviando backup para a TV…",
+      toastBackupRestored: "Backup restaurado na TV.",
+      toastBackupInvalid: "Arquivo inválido.",
+      toastBackupImportErr: "Erro ao enviar backup para a TV."
+    }
+  };
+
+  let currentLocale = (navigator.language || "").toLowerCase().startsWith("pt") ? "pt" : "en";
+  function t(key) {
+    return (I18N[currentLocale] && I18N[currentLocale][key]) || I18N.en[key] || key;
+  }
+
+  function applyLocale(rawLocale) {
+    const next = (rawLocale || "").toLowerCase().startsWith("pt") ? "pt" : "en";
+    currentLocale = next;
+    document.documentElement.lang = next === "pt" ? "pt-BR" : "en";
+    document.title = t("pageTitle");
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
+    });
+    firmwareTag.textContent = statusDot.classList.contains("offline")
+      ? t("disconnected")
+      : t("connectedPrefix") + currentFirmware;
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const token = params.get("token") || "";
+  const statusDot = document.getElementById("statusDot");
+  const firmwareTag = document.getElementById("firmwareTag");
+  const irLed = document.getElementById("irLed");
+  const toastEl = document.getElementById("toast");
+  const remoteInput = document.getElementById("remoteInput");
+  const toolsModal = document.getElementById("toolsModal");
+
+  let currentFirmware = "ARCHIVESTREAM";
+  let toastTimer = null;
+  applyLocale(currentLocale);
+
+  function showToast(msg) {
+    clearTimeout(toastTimer);
+    if (!msg) {
+      toastEl.classList.remove("show");
+      return;
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    toastTimer = setTimeout(() => { toastEl.classList.remove("show"); }, 2600);
+  }
+
+  function openToolsModal() {
+    if (toolsModal && typeof toolsModal.showModal === "function") {
+      if (!toolsModal.open) toolsModal.showModal();
+    }
+  }
+
+  function closeToolsModal() {
+    if (toolsModal && toolsModal.open) {
+      toolsModal.close();
+    }
+  }
+
+  if (toolsModal) {
+    toolsModal.addEventListener("click", (e) => {
+      if (e.target === toolsModal) closeToolsModal();
+    });
+  }
+
+  function pulseIr() {
+    irLed.classList.add("pulse");
+    if (navigator.vibrate) { try { navigator.vibrate(14); } catch (_) {} }
+    setTimeout(() => irLed.classList.remove("pulse"), 130);
+  }
+
+  function applyTheme(t) {
+    if (!t) return;
+    const root = document.documentElement.style;
+    root.setProperty("--bg", t.bg);
+    root.setProperty("--panel-top", t.panelTop);
+    root.setProperty("--panel-bottom", t.panelBottom);
+    root.setProperty("--btn-top", t.btnTop);
+    root.setProperty("--btn-bottom", t.btnBottom);
+    root.setProperty("--bevel-light", t.bevelLight);
+    root.setProperty("--bevel-dark", t.bevelDark);
+    root.setProperty("--rim", t.rimOuter);
+    root.setProperty("--fg", t.fg);
+    root.setProperty("--fg-sec", t.fgSecondary);
+    root.setProperty("--accent", t.accent);
+    root.setProperty("--accent-ink", t.accentInk);
+    root.setProperty("--osd-green", t.osdGreen);
+    root.setProperty("--coral", t.alertCoral);
+    root.setProperty("--radius", (t.cornerRadiusPx || 0) + "px");
+
+    document.body.classList.remove("style-cable-3d", "style-aero-gloss", "style-win32-bevel", "style-flat-crt", "mono");
+    document.body.classList.add("style-" + (t.styleMode || "cable-3d"));
+    if (t.isMonospace) document.body.classList.add("mono");
+    currentFirmware = t.firmwareBadge || "ARCHIVESTREAM";
+    if (!statusDot.classList.contains("offline")) {
+      firmwareTag.textContent = t("connectedPrefix") + currentFirmware;
+    }
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", t.panelTop || t.bg);
+  }
+
+  async function syncStatus() {
+    try {
+      const res = await fetch("/api/status?token=" + encodeURIComponent(token), { cache: "no-store" });
+      if (!res.ok) throw new Error("auth");
+      const data = await res.json();
+      statusDot.classList.remove("offline");
+      if (data.theme) applyTheme(data.theme);
+      if (data.locale) applyLocale(data.locale);
+      firmwareTag.textContent = t("connectedPrefix") + currentFirmware;
+    } catch (_) {
+      statusDot.classList.add("offline");
+      firmwareTag.textContent = t("disconnected");
+    }
+  }
+
+  async function sendCmd(action) {
+    pulseIr();
+    try {
+      const res = await fetch("/api/command?token=" + encodeURIComponent(token), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action })
+      });
+      const data = await res.json();
+      if (data.theme) applyTheme(data.theme);
+      if (data.message) showToast(data.message);
+    } catch (_) {
+      statusDot.classList.add("offline");
+      showToast(t("toastOffline"));
+    }
+  }
+
+  async function sendText(type) {
+    const value = (remoteInput.value || "").trim();
+    if (!value) {
+      showToast(t("toastEmptyInput"));
+      return;
+    }
+    pulseIr();
+    try {
+      const res = await fetch("/api/input?token=" + encodeURIComponent(token), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type, value })
+      });
+      const data = await res.json();
+      showToast(data.message || (data.ok ? t("toastSent") : t("toastSendFail")));
+      if (data.ok) {
+        remoteInput.value = "";
+        remoteInput.blur();
+        closeToolsModal();
+      }
+    } catch (_) {
+      showToast(t("toastSendErr"));
+    }
+  }
+
+  remoteInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      sendText("search");
+    }
+  });
+
+  const backupModeSelect = document.getElementById("backupMode");
+  const backupFileInput = document.getElementById("backupFileInput");
+
+  async function exportBackup() {
+    pulseIr();
+    showToast(t("toastGeneratingBackup"));
+    try {
+      const res = await fetch("/api/backup?token=" + encodeURIComponent(token), { cache: "no-store" });
+      if (!res.ok) throw new Error("export_failed");
+      const text = await res.text();
+      const stamp = new Date().toISOString().slice(0, 10);
+      const blob = new Blob([text], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "archivestream-backup-" + stamp + ".json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(t("toastBackupDownloaded"));
+      closeToolsModal();
+    } catch (_) {
+      showToast(t("toastBackupExportFail"));
+    }
+  }
+
+  function triggerImportBackup() {
+    if (!backupFileInput) return;
+    backupFileInput.value = "";
+    backupFileInput.click();
+  }
+
+  backupFileInput.addEventListener("change", async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    pulseIr();
+    showToast(t("toastImportingBackup"));
+    try {
+      const text = await file.text();
+      const mode = (backupModeSelect && backupModeSelect.value) || "merge";
+      const res = await fetch(
+        "/api/backup?token=" + encodeURIComponent(token) + "&mode=" + encodeURIComponent(mode),
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: text
+        }
+      );
+      const data = await res.json();
+      if (data.theme) applyTheme(data.theme);
+      showToast(data.message || (data.ok ? t("toastBackupRestored") : t("toastBackupInvalid")));
+      if (data.ok) closeToolsModal();
+    } catch (_) {
+      showToast(t("toastBackupImportErr"));
+    }
+  });
+
+  syncStatus();
+  setInterval(syncStatus, 2500);
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 # ArchiveStream — Apresentação do Produto
 
 > **Documentação viva** · Atualizada automaticamente a cada release  
-> **Versão atual:** `v6.0.0` (Android TV / Google TV)
+> **Versão atual:** `v6.1.0` (Android TV / Google TV)
 
 ---
 
@@ -144,7 +144,7 @@ Em **Configurações**, o menu é organizado em **5 abas** navegáveis pelo cont
 - **Aba Tela Inicial:** visibilidade de categorias, favoritos e coleções e **Ordem das Seções na Tela Inicial** (**↑ Subir / ↓ Descer**).
 - **Aba Aparência & Temas:** escolha entre os **30 temas** (incluindo **4 temas claros** e opções monoespaçadas), **Estilo da Splash Screen** (acompanhar o tema ativo ou usar a tela oficial da marca, com prévia em **`Testar Splash`**), os **13 modos de Filtro Retrô / CRT** com **prévia SMPTE**, **intensidade (`Sutil`/`Normal`/`Forte`)** e toggle **`Efeitos visuais avançados (Experimental)`**, **Indicador de Volume Retrô (OSD Verde)** estilo TV de tubo anos 90 e **Relógio no Banner OSD do Player**.
 - **Aba Controle Remoto (`ARCHIVESTREAM IR`):** ative o controle pela rede Wi-Fi, escaneie o **QR Code** com a câmera do celular e controle a TV direto pelo navegador — sem instalar nada, com visual adaptado ao vivo aos **30 temas**, botões **`INÍCIO`**, **`BUSCA`** e **`OPÇÕES`** para enviar pesquisas, links do `archive.org`, feeds RSS, `@usuario` e fazer backup/restauração (`.json`).
-- **Aba Sobre:** exibe a versão instalada (`v6.0.0`), permite verificar atualizações no **GitHub Releases** sob demanda, traz **QR Codes** para o repositório do projeto no GitHub (`github.com/joao-name/ArchiveStream`) e para doações diretas ao **Internet Archive** (`archive.org/donate`), além dos avisos legais (não posse de arquivos, sem monetização nem doações), transparência sobre o uso de IA e créditos de bibliotecas, fontes e ferramentas.
+- **Aba Sobre:** exibe a versão instalada (`v6.1.0`), permite verificar, baixar e instalar atualizações direto pelo app via **GitHub Releases** (com barra de progresso, permissão guiada e fallback por QR Code), traz **QR Codes** para o repositório do projeto no GitHub (`github.com/joao-name/ArchiveStream`) e para doações diretas ao **Internet Archive** (`archive.org/donate`), além dos avisos legais (não posse de arquivos, sem monetização nem doações), transparência sobre o uso de IA e créditos de bibliotecas, fontes e ferramentas.
 
 ---
 

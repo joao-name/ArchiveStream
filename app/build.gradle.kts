@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -15,13 +17,47 @@ android {
         applicationId = "com.archivestream.tv"
         minSdk = 26
         targetSdk = 35
-        versionCode = 62
-        versionName = "6.0.0"
+        versionCode = 63
+        versionName = "6.1.0"
         resourceConfigurations += listOf("en", "pt")
+    }
+
+    val keystorePropsFile = rootProject.file("keystore.properties")
+    val keystoreProps = Properties().apply {
+        if (keystorePropsFile.exists()) {
+            keystorePropsFile.inputStream().use { load(it) }
+        }
+    }
+    val releaseStoreFilePath = System.getenv("KEYSTORE_PATH")
+        ?: keystoreProps.getProperty("storeFile")
+    val releaseStoreFile = releaseStoreFilePath?.let { rootProject.file(it) }?.takeIf { it.exists() }
+    val releaseStorePassword = System.getenv("KEYSTORE_PASSWORD")
+        ?: keystoreProps.getProperty("storePassword")
+    val releaseKeyAlias = System.getenv("KEY_ALIAS")
+        ?: keystoreProps.getProperty("keyAlias")
+    val releaseKeyPassword = System.getenv("KEY_PASSWORD")
+        ?: keystoreProps.getProperty("keyPassword")
+    val hasReleaseSigning = releaseStoreFile != null &&
+        !releaseStorePassword.isNullOrBlank() &&
+        !releaseKeyAlias.isNullOrBlank() &&
+        !releaseKeyPassword.isNullOrBlank()
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = releaseStoreFile
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
     }
 
     buildTypes {
         release {
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -116,12 +152,22 @@ dependencies {
 }
 
 tasks.register<Copy>("exportVersionedApk") {
-    dependsOn("assembleDebug")
+    val hasKeystoreProps = rootProject.file("keystore.properties").exists() ||
+        !System.getenv("KEYSTORE_PATH").isNullOrBlank()
     val vName = android.defaultConfig.versionName ?: "0.0.0"
     val vCode = android.defaultConfig.versionCode ?: 0
-    from(layout.buildDirectory.dir("outputs/apk/debug")) {
-        include("app-debug.apk")
-        rename { "ArchiveStream-v${vName}-c${vCode}-debug.apk" }
+    if (hasKeystoreProps) {
+        dependsOn("assembleRelease")
+        from(layout.buildDirectory.dir("outputs/apk/release")) {
+            include("app-release.apk")
+            rename { "ArchiveStream-v${vName}-c${vCode}-release.apk" }
+        }
+    } else {
+        dependsOn("assembleDebug")
+        from(layout.buildDirectory.dir("outputs/apk/debug")) {
+            include("app-debug.apk")
+            rename { "ArchiveStream-v${vName}-c${vCode}-debug.apk" }
+        }
     }
     into(rootProject.layout.projectDirectory.dir("releases/apks"))
 }

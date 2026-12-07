@@ -18,7 +18,7 @@ Aplicativo nativo para **Android TV e Google TV** desenvolvido em Kotlin com **J
 
 ## Sobre o Projeto
 
-- **Versão Atual:** `v6.0.0` (`versionCode 62`) · **Licença:** [MIT](LICENSE)
+- **Versão Atual:** `v6.1.0` (`versionCode 63`) · **Licença:** [MIT](LICENSE)
 - **Código-Fonte & Releases:** [`github.com/joao-name/ArchiveStream`](https://github.com/joao-name/ArchiveStream) · [Últimas Releases](https://github.com/joao-name/ArchiveStream/releases/latest)
 - **Página do Projeto:** [`joao-name.github.io/ArchiveStream`](https://joao-name.github.io/ArchiveStream/)
 - **Atualizações e Informações no App:** acesse **Configurações → Sobre** na TV para conferir a versão instalada, escanear o QR Code do repositório e verificar novas versões no GitHub Releases sob demanda.
@@ -33,7 +33,7 @@ Aplicativo nativo para **Android TV e Google TV** desenvolvido em Kotlin com **J
 
 ---
 
-## Principais Funcionalidades (`v6.0.0`)
+## Principais Funcionalidades (`v6.1.0`)
 
 - **Tela Inicial Personalizável:**
   - **Destaque superior** sincronizado à seleção das seções, exibindo coleção, ano, sinopse e imagem de capa em cor original.
@@ -53,7 +53,7 @@ Aplicativo nativo para **Android TV e Google TV** desenvolvido em Kotlin com **J
 ## Instalação e Atualizações
 
 - **Opção 1 — GitHub Releases (Recomendado):**
-  1. Baixe o arquivo [`ArchiveStream-v6.0.0-c62-debug.apk`](https://github.com/joao-name/ArchiveStream/releases/download/6.0.0/ArchiveStream-v6.0.0-c62-debug.apk) (ou confira as [Últimas Releases](https://github.com/joao-name/ArchiveStream/releases/latest)).
+  1. Baixe o arquivo [`ArchiveStream-v6.1.0-c63-release.apk`](https://github.com/joao-name/ArchiveStream/releases/download/6.1.0/ArchiveStream-v6.1.0-c63-release.apk) (ou confira as [Últimas Releases](https://github.com/joao-name/ArchiveStream/releases/latest)).
   2. Transfira para a sua Android TV / Google TV (pendrive, gerenciador de arquivos na rede ou `adb install`) e autorize a instalação pelo gerenciador escolhido.
 - **Opção 2 — AFTVnews Downloader:** abra o app **Downloader** na sua Android TV / Google TV e digite o código **`9861048`** (`go.aftvnews.com/9861048`) para baixar o APK direto pela TV Box.
 - **Como verificar atualizações:** dentro do app, acesse **Configurações → Sobre** e pressione **Verificar Atualizações** para consultar o GitHub Releases sob demanda (zero polling em segundo plano ou telemetria).
@@ -200,7 +200,7 @@ Native **Android TV and Google TV** app built in Kotlin with **Jetpack Compose f
 
 ## About the Project
 
-- **Current Version:** `v6.0.0` (`versionCode 62`) · **License:** [MIT](LICENSE)
+- **Current Version:** `v6.1.0` (`versionCode 63`) · **License:** [MIT](LICENSE)
 - **Source Code & Releases:** [`github.com/joao-name/ArchiveStream`](https://github.com/joao-name/ArchiveStream) · [Latest Releases](https://github.com/joao-name/ArchiveStream/releases/latest)
 - **Project Landing Page:** [`joao-name.github.io/ArchiveStream`](https://joao-name.github.io/ArchiveStream/)
 - **In-App Updates & Info:** open **Settings → About** on your TV to check the installed build, scan the repository QR code, and run an on-demand check against GitHub Releases.
@@ -215,7 +215,7 @@ Native **Android TV and Google TV** app built in Kotlin with **Jetpack Compose f
 
 ---
 
-## Key Features (`v6.0.0`)
+## Key Features (`v6.1.0`)
 
 - **Customizable Home Screen:**
   - **Top spotlight** synced to section focus, displaying collection, year, synopsis, and full-color cover art.
@@ -235,7 +235,7 @@ Native **Android TV and Google TV** app built in Kotlin with **Jetpack Compose f
 ## Installation & Updates
 
 - **Option 1 — GitHub Releases (Recommended):**
-  1. Download [`ArchiveStream-v6.0.0-c62-debug.apk`](https://github.com/joao-name/ArchiveStream/releases/download/6.0.0/ArchiveStream-v6.0.0-c62-debug.apk) (or check [Latest Releases](https://github.com/joao-name/ArchiveStream/releases/latest)).
+  1. Download [`ArchiveStream-v6.1.0-c63-release.apk`](https://github.com/joao-name/ArchiveStream/releases/download/6.1.0/ArchiveStream-v6.1.0-c63-release.apk) (or check [Latest Releases](https://github.com/joao-name/ArchiveStream/releases/latest)).
   2. Transfer it to your Android TV / Google TV (USB drive, local file manager, or `adb install`) and allow installation from your chosen file manager.
 - **Option 2 — AFTVnews Downloader:** open the **Downloader** app on your Android TV / Google TV and enter code **`9861048`** (`go.aftvnews.com/9861048`) to download the APK straight onto your TV box.
 - **Checking for Updates:** inside the app, open **Settings → About** and press **Check for Updates** to query GitHub Releases on demand (no background polling or telemetry).

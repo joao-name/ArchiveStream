@@ -4,6 +4,7 @@ import com.archivestream.tv.data.remote.control.RemoteCommand
 import com.archivestream.tv.data.remote.control.RemoteControlController
 import com.archivestream.tv.data.remote.control.RemoteServerState
 import com.archivestream.tv.data.repository.GitHubRateLimitException
+import com.archivestream.tv.domain.model.ApkDownloadEvent
 import com.archivestream.tv.domain.model.AppLanguage
 import com.archivestream.tv.domain.model.AppReleaseInfo
 import com.archivestream.tv.domain.model.AppTheme
@@ -28,6 +29,8 @@ import com.archivestream.tv.ui.components.calculateRetroVolumePercent
 import java.io.IOException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -236,6 +239,72 @@ class SettingsViewModelTest {
         vm.checkForUpdates(currentVersion = "5.10.0")
         advanceUntilIdle()
         assertEquals(AppUpdateState.Error(AppUpdateErrorReason.NETWORK), vm.uiState.value.updateState)
+    }
+
+    @Test
+    fun `startUpdateDownload transitions through Downloading, PermissionRequired, ReadyToInstall and DownloadError`() = runTest {
+        val release = AppReleaseInfo(
+            versionName = "6.1.0",
+            tagName = "v6.1.0",
+            htmlUrl = "https://github.com/joao-name/ArchiveStream/releases/tag/v6.1.0",
+            publishedAt = null,
+            releaseNotes = "In-app updater",
+            apkDownloadUrl = "https://github.com/joao-name/ArchiveStream/releases/download/v6.1.0/ArchiveStream-v6.1.0-c63-release.apk",
+            apkFileName = "ArchiveStream-v6.1.0-c63-release.apk",
+            apkSizeBytes = 1024L
+        )
+        var shouldFail = false
+        var cleared = false
+        val vm = createTestViewModel(object : AppUpdateRepository {
+            override suspend fun fetchLatestRelease(): Result<AppReleaseInfo?> = Result.success(release)
+            override fun downloadReleaseApk(release: AppReleaseInfo) = flow {
+                emit(ApkDownloadEvent.Progress(512L, 1024L))
+                if (shouldFail) {
+                    emit(ApkDownloadEvent.Failed(AppUpdateErrorReason.NETWORK))
+                } else {
+                    emit(ApkDownloadEvent.Completed("/tmp/ArchiveStream-update.apk"))
+                }
+            }
+            override fun clearCachedUpdates() {
+                cleared = true
+            }
+        })
+
+        vm.checkForUpdates(currentVersion = "6.0.0")
+        advanceUntilIdle()
+
+        // Without install permission -> PermissionRequired, then granted -> ReadyToInstall
+        vm.startUpdateDownload(canInstallPackages = { false })
+        advanceUntilIdle()
+        assertEquals(
+            AppUpdateState.PermissionRequired(release, "/tmp/ArchiveStream-update.apk"),
+            vm.uiState.value.updateState
+        )
+
+        vm.onInstallPermissionResult(granted = true)
+        assertEquals(
+            AppUpdateState.ReadyToInstall(release, "/tmp/ArchiveStream-update.apk"),
+            vm.uiState.value.updateState
+        )
+
+        // Install launch failure -> DownloadError, then retry -> ReadyToInstall
+        vm.notifyInstallLaunchFailed()
+        assertEquals(
+            AppUpdateState.DownloadError(release, AppUpdateErrorReason.UNKNOWN),
+            vm.uiState.value.updateState
+        )
+
+        shouldFail = true
+        vm.startUpdateDownload(canInstallPackages = { true })
+        advanceUntilIdle()
+        assertEquals(
+            AppUpdateState.DownloadError(release, AppUpdateErrorReason.NETWORK),
+            vm.uiState.value.updateState
+        )
+
+        // Cancel clears cache when not downloading
+        vm.cancelUpdateDownload()
+        assertEquals(true, cleared)
     }
 
     private fun createTestViewModel(updateRepository: AppUpdateRepository): SettingsViewModel {

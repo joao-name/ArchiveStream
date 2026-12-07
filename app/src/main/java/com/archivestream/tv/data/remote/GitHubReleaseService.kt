@@ -8,6 +8,15 @@ import retrofit2.http.Headers
 import retrofit2.http.Path
 
 @Serializable
+data class GitHubReleaseAssetDto(
+    val name: String = "",
+    @SerialName("browser_download_url") val browserDownloadUrl: String = "",
+    @SerialName("content_type") val contentType: String = "",
+    val size: Long = 0L,
+    val state: String = ""
+)
+
+@Serializable
 data class GitHubLatestReleaseDto(
     @SerialName("tag_name") val tagName: String = "",
     val name: String? = null,
@@ -15,7 +24,8 @@ data class GitHubLatestReleaseDto(
     @SerialName("published_at") val publishedAt: String? = null,
     val body: String? = null,
     val draft: Boolean = false,
-    val prerelease: Boolean = false
+    val prerelease: Boolean = false,
+    val assets: List<GitHubReleaseAssetDto> = emptyList()
 )
 
 interface GitHubReleaseService {

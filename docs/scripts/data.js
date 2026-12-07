@@ -7,10 +7,10 @@
  * e registrar o link curto em https://go.aftvnews.com/
  */
 const RELEASE_CONFIG = {
-  version: "6.0.0",
-  buildCode: 62,
-  githubReleaseUrl: "https://github.com/joao-name/ArchiveStream/releases/download/6.0.0/ArchiveStream-v6.0.0-c62-debug.apk",
-  aftvCode: "9861048",
+  version: "6.1.0",
+  buildCode: 63,
+  githubReleaseUrl: "https://github.com/joao-name/ArchiveStream/releases/download/6.1.0/ArchiveStream-v6.1.0-c63-release.apk",
+  aftvCode: "7099096",
   aftvBaseUrl: "https://go.aftvnews.com/"
 };
 
@@ -1299,10 +1299,10 @@ const I18N = {
     nav_install: "Instalar",
     nav_cta: "Baixar APK",
 
-    hero_kicker: "Android TV e Google TV · v6.0.0 · Sem cadastro",
+    hero_kicker: "Android TV e Google TV · v6.1.0 · Sem cadastro",
     hero_title: "A vasta biblioteca do Internet Archive, no conforto da sua sala",
     hero_subtitle: "Explore filmes clássicos, animações, programas de TV, shows em VHS e gravações raras do archive.org direto na Android TV e Google TV, com visual de decodificador personalizável, filtros retrô opcionais e sem cadastro.",
-    hero_cta_primary: "Baixar APK v6.0.0",
+    hero_cta_primary: "Baixar APK v6.1.0",
     hero_fact_source: "Acervo público do archive.org",
     hero_fact_crt: "13 filtros retrô e CRT",
     hero_fact_themes: "30 temas de época",
@@ -1390,9 +1390,9 @@ const I18N = {
     install_subtitle: "Escolha baixar o pacote APK pelo GitHub Releases ou digite o código curto no aplicativo Downloader diretamente pela TV Box.",
     install_github_title: "Baixar APK pelo GitHub",
     install_github_desc: "Ideal para instalar via gerenciador de arquivos ou pendrive na sua Android TV / Google TV.",
-    install_github_meta: "Versão v6.0.0 · Android 8.0+ (API 26) · Sem cadastro",
+    install_github_meta: "Versão v6.1.0 · Android 8.0+ (API 26) · Sem cadastro",
     install_github_btn_soon: "Link do GitHub Releases em breve",
-    install_github_btn_ready: "Baixar APK v6.0.0 no GitHub",
+    install_github_btn_ready: "Baixar APK v6.1.0 no GitHub",
     install_github_hint_soon: "O link oficial do repositório será publicado aqui em breve.",
     install_aftv_title: "Baixar direto pela TV Box (Downloader)",
     install_aftv_desc: "Use o aplicativo Downloader da AFTVnews na sua TV para baixar o APK digitando apenas um código numérico no controle remoto.",
@@ -1424,10 +1424,10 @@ const I18N = {
     nav_install: "Install",
     nav_cta: "Download APK",
 
-    hero_kicker: "Android TV & Google TV · v6.0.0 · No account needed",
+    hero_kicker: "Android TV & Google TV · v6.1.0 · No account needed",
     hero_title: "The vast library of the Internet Archive, in the comfort of your living room",
     hero_subtitle: "Explore classic films, vintage cartoons, TV broadcasts, VHS concerts, and rare recordings from archive.org right on Android TV and Google TV, with customizable set-top box themes, optional retro filters, and no account required.",
-    hero_cta_primary: "Download APK v6.0.0",
+    hero_cta_primary: "Download APK v6.1.0",
     hero_fact_source: "Public archive.org library",
     hero_fact_crt: "13 retro & CRT filters",
     hero_fact_themes: "30 era themes",
@@ -1515,9 +1515,9 @@ const I18N = {
     install_subtitle: "Download the APK from GitHub Releases or enter the short code inside the Downloader app straight from your TV box.",
     install_github_title: "Download APK via GitHub",
     install_github_desc: "Best when installing via file manager or USB drive on your Android TV / Google TV device.",
-    install_github_meta: "Version v6.0.0 · Android 8.0+ (API 26) · No account required",
+    install_github_meta: "Version v6.1.0 · Android 8.0+ (API 26) · No account required",
     install_github_btn_soon: "GitHub Releases link coming soon",
-    install_github_btn_ready: "Download APK v6.0.0 on GitHub",
+    install_github_btn_ready: "Download APK v6.1.0 on GitHub",
     install_github_hint_soon: "The official repository release link will be published here shortly.",
     install_aftv_title: "Download straight on TV Box (Downloader)",
     install_aftv_desc: "Use the AFTVnews Downloader app on your TV to grab the APK by entering a single numeric code on your remote.",

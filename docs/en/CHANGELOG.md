@@ -6,6 +6,20 @@ Notable changes to **ArchiveStream (Android TV / Google TV)** are documented her
 
 ---
 
+## [6.1.0] - 2026-12-07
+
+### Added
+- **In-App Updates via GitHub Releases (`AppUpdateRepositoryImpl`, `SettingsViewModel`, `SettingsAboutTab`, `ApkInstaller`):**
+  - Added `assets` parsing to `GitHubReleaseService` and automatic `.apk` asset selection from the latest GitHub Release.
+  - Added streaming APK download to internal cache (`cacheDir/updates/`) with real-time progress bar, cancellation, basic package integrity verification, and temporary file cleanup.
+  - Declared `REQUEST_INSTALL_PACKAGES` and `FileProvider` (`@xml/file_paths`) to guide the user through Android TV's unknown-app-sources permission and launch the native system installer (`ACTION_VIEW`), keeping the QR Code as a fallback.
+- **Dedicated Release Signing (`app/build.gradle.kts`, `keystore.properties.example`):**
+  - Configured `signingConfigs.release` via `keystore.properties` (or `KEYSTORE_*` environment variables) outside Git and updated `exportVersionedApk` to output `ArchiveStream-v{version}-c{code}-release.apk` when release signing is configured.
+- **Unit Tests:**
+  - Added `AppUpdateRepositoryImplTest` (with `MockWebServer`) and expanded `SettingsViewModelTest` covering download progress, cancellation, permission flow, and install error handling.
+
+---
+
 ## [6.0.0] - 2026-12-07
 
 ### Added

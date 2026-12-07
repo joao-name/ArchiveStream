@@ -6,7 +6,9 @@ import com.archivestream.tv.BuildConfig
 import com.archivestream.tv.data.remote.control.RemoteControlController
 import com.archivestream.tv.data.remote.control.RemoteServerState
 import com.archivestream.tv.data.repository.GitHubRateLimitException
+import com.archivestream.tv.domain.model.ApkDownloadEvent
 import com.archivestream.tv.domain.model.AppLanguage
+import com.archivestream.tv.domain.model.AppReleaseInfo
 import com.archivestream.tv.domain.model.AppTheme
 import com.archivestream.tv.domain.model.AppUpdateErrorReason
 import com.archivestream.tv.domain.model.AppUpdateState
@@ -26,6 +28,7 @@ import com.archivestream.tv.ui.screens.home.HomeViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.io.IOException
 import javax.inject.Inject
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -152,8 +155,13 @@ class SettingsViewModel @Inject constructor(
         remoteControlController.regenerateToken()
     }
 
+    private var downloadJob: Job? = null
+    private var lastCheckedVersion: String = BuildConfig.VERSION_NAME
+
     fun checkForUpdates(currentVersion: String = BuildConfig.VERSION_NAME) {
         if (_uiState.value.updateState is AppUpdateState.Checking) return
+        lastCheckedVersion = currentVersion
+        downloadJob?.cancel()
         _uiState.update { it.copy(updateState = AppUpdateState.Checking) }
         viewModelScope.launch {
             val result = appUpdateRepository.fetchLatestRelease()
@@ -177,6 +185,91 @@ class SettingsViewModel @Inject constructor(
             )
             _uiState.update { it.copy(updateState = nextState) }
         }
+    }
+
+    fun startUpdateDownload(canInstallPackages: () -> Boolean = { true }) {
+        val release = currentDownloadableRelease() ?: return
+        downloadJob?.cancel()
+        _uiState.update {
+            it.copy(
+                updateState = AppUpdateState.Downloading(
+                    latest = release,
+                    bytesDownloaded = 0L,
+                    totalBytes = release.apkSizeBytes ?: -1L
+                )
+            )
+        }
+        downloadJob = viewModelScope.launch {
+            appUpdateRepository.downloadReleaseApk(release).collect { event ->
+                val nextState = mapDownloadEventToState(release, event, canInstallPackages)
+                _uiState.update { it.copy(updateState = nextState) }
+            }
+        }
+    }
+
+    fun cancelUpdateDownload() {
+        downloadJob?.cancel()
+        downloadJob = null
+        appUpdateRepository.clearCachedUpdates()
+        val current = _uiState.value.updateState
+        if (current is AppUpdateState.Downloading) {
+            _uiState.update {
+                it.copy(updateState = AppUpdateState.UpdateAvailable(lastCheckedVersion, current.latest))
+            }
+        }
+    }
+
+    fun onInstallPermissionResult(granted: Boolean) {
+        val current = _uiState.value.updateState
+        if (current is AppUpdateState.PermissionRequired && granted) {
+            _uiState.update {
+                it.copy(updateState = AppUpdateState.ReadyToInstall(current.latest, current.apkPath))
+            }
+        }
+    }
+
+    fun requireInstallPermission() {
+        val current = _uiState.value.updateState
+        if (current is AppUpdateState.ReadyToInstall) {
+            _uiState.update {
+                it.copy(updateState = AppUpdateState.PermissionRequired(current.latest, current.apkPath))
+            }
+        }
+    }
+
+    fun notifyInstallLaunchFailed() {
+        val release = when (val current = _uiState.value.updateState) {
+            is AppUpdateState.ReadyToInstall -> current.latest
+            is AppUpdateState.PermissionRequired -> current.latest
+            else -> return
+        }
+        _uiState.update {
+            it.copy(updateState = AppUpdateState.DownloadError(release, AppUpdateErrorReason.UNKNOWN))
+        }
+    }
+
+    private fun currentDownloadableRelease(): AppReleaseInfo? = when (val state = _uiState.value.updateState) {
+        is AppUpdateState.UpdateAvailable -> state.latest
+        is AppUpdateState.DownloadError -> state.latest
+        else -> null
+    }
+
+    private fun mapDownloadEventToState(
+        release: AppReleaseInfo,
+        event: ApkDownloadEvent,
+        canInstallPackages: () -> Boolean
+    ): AppUpdateState = when (event) {
+        is ApkDownloadEvent.Progress -> AppUpdateState.Downloading(
+            latest = release,
+            bytesDownloaded = event.bytesDownloaded,
+            totalBytes = event.totalBytes
+        )
+        is ApkDownloadEvent.Completed -> if (canInstallPackages()) {
+            AppUpdateState.ReadyToInstall(release, event.apkPath)
+        } else {
+            AppUpdateState.PermissionRequired(release, event.apkPath)
+        }
+        is ApkDownloadEvent.Failed -> AppUpdateState.DownloadError(release, event.reason)
     }
 
     fun onUsernameDraftChanged(value: String) {

@@ -5,7 +5,10 @@ data class AppReleaseInfo(
     val tagName: String,
     val htmlUrl: String,
     val publishedAt: String?,
-    val releaseNotes: String?
+    val releaseNotes: String?,
+    val apkDownloadUrl: String? = null,
+    val apkFileName: String? = null,
+    val apkSizeBytes: Long? = null
 )
 
 enum class AppUpdateErrorReason {
@@ -14,11 +17,25 @@ enum class AppUpdateErrorReason {
     UNKNOWN
 }
 
+sealed interface ApkDownloadEvent {
+    data class Progress(val bytesDownloaded: Long, val totalBytes: Long) : ApkDownloadEvent
+    data class Completed(val apkPath: String) : ApkDownloadEvent
+    data class Failed(val reason: AppUpdateErrorReason) : ApkDownloadEvent
+}
+
 sealed interface AppUpdateState {
     data object Idle : AppUpdateState
     data object Checking : AppUpdateState
     data class UpToDate(val currentVersion: String) : AppUpdateState
     data class UpdateAvailable(val currentVersion: String, val latest: AppReleaseInfo) : AppUpdateState
+    data class Downloading(
+        val latest: AppReleaseInfo,
+        val bytesDownloaded: Long,
+        val totalBytes: Long
+    ) : AppUpdateState
+    data class PermissionRequired(val latest: AppReleaseInfo, val apkPath: String) : AppUpdateState
+    data class ReadyToInstall(val latest: AppReleaseInfo, val apkPath: String) : AppUpdateState
+    data class DownloadError(val latest: AppReleaseInfo, val reason: AppUpdateErrorReason) : AppUpdateState
     data class NoReleasePublished(val currentVersion: String) : AppUpdateState
     data class Error(val reason: AppUpdateErrorReason) : AppUpdateState
 }

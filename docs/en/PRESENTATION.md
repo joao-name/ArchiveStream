@@ -3,7 +3,7 @@
 # ArchiveStream — Product Presentation
 
 > **Living documentation** · Updated on every release  
-> **Current version:** `v6.0.0` (Android TV / Google TV)
+> **Current version:** `v6.1.0` (Android TV / Google TV)
 
 ---
 
@@ -144,7 +144,7 @@ Two types of favorites work side by side under the **Favorites** tab:
 - **Home Screen Tab:** visibility toggles for categories, favorites, and collections plus **Home Section Order** (**Up / Down**).
 - **Appearance & Themes Tab:** choose among **30 themes** (including **4 light themes** and monospace styles), **Splash Screen Style** (match active theme or official brand slate, with **`Preview Splash`**), **13 Retro / Scanline Filter modes** with **SMPTE preview**, **intensity (`Subtle`/`Normal`/`Strong`)**, and the **`Advanced visual effects (Experimental)`** toggle, **Retro Volume Indicator (Green OSD)**, and **Clock in Player OSD Banner**.
 - **Remote Control Tab (`ARCHIVESTREAM IR`):** start the Wi-Fi remote, scan the **QR Code** with your phone camera, and control the TV right from your mobile browser — no app install required, live-synced to all **30 themes** and system language, with **`HOME`**, **`SEARCH`**, and **`OPTIONS`** buttons to send searches, `archive.org` links, RSS feeds, `@username`, and `.json` backup/restore.
-- **About Tab:** displays the installed version (`v6.0.0`), checks **GitHub Releases** for newer versions on demand, includes **QR Codes** for the GitHub project (`github.com/joao-name/ArchiveStream`) and direct **Internet Archive** donations (`archive.org/donate`), and presents legal disclaimers (no media ownership, no monetization/donations), AI transparency, and open-source credits.
+- **About Tab:** displays the installed version (`v6.1.0`), checks, downloads, and launches in-app updates directly from **GitHub Releases** (with live progress, guided install permission, and QR Code fallback), includes **QR Codes** for the GitHub project (`github.com/joao-name/ArchiveStream`) and direct **Internet Archive** donations (`archive.org/donate`), and presents legal disclaimers (no media ownership, no monetization/donations), AI transparency, and open-source credits.
 
 ---
 

@@ -13,11 +13,14 @@ local.properties
 captures/
 .externalNativeBuild/
 .cxx/
-# APKs (distributed via GitHub Releases, not tracked in Git)
+# APKs & Signing (distributed via GitHub Releases, not tracked in Git)
 *.apk
 *.aab
 *.ap_
 *.dex
+*.jks
+*.keystore
+keystore.properties
 
 # OS
 .DS_Store

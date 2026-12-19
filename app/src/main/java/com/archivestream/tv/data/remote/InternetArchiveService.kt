@@ -4,6 +4,7 @@ import com.archivestream.tv.data.remote.dto.AccountDetailsResponseDto
 import com.archivestream.tv.data.remote.dto.AdvancedSearchResponseDto
 import com.archivestream.tv.data.remote.dto.ItemMetadataResponseDto
 import com.archivestream.tv.data.remote.dto.RelatedItemsResponseDto
+import com.archivestream.tv.data.remote.dto.UserListsResponseDto
 import retrofit2.http.GET
 import retrofit2.http.Path
 import retrofit2.http.Query
@@ -32,6 +33,12 @@ interface InternetArchiveService {
         @Query("hits_per_page") hitsPerPage: Int = 24,
         @Query("page") page: Int = 1
     ): AccountDetailsResponseDto
+
+    /** Public lists of an archive.org account (the "Lists" tab of `archive.org/details/@username`). */
+    @GET("services/users/@{username}/lists")
+    suspend fun getUserLists(
+        @Path("username") username: String
+    ): UserListsResponseDto
 
     companion object {
         const val BASE_URL = "https://archive.org/"

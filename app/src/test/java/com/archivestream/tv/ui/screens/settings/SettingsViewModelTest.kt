@@ -23,6 +23,7 @@ import com.archivestream.tv.domain.repository.AppUpdateRepository
 import com.archivestream.tv.domain.repository.FavoritesRepository
 import com.archivestream.tv.domain.repository.PreferencesRepository
 import com.archivestream.tv.domain.repository.RssChannelRepository
+import com.archivestream.tv.testing.FakeUserListsRepository
 import com.archivestream.tv.testing.MainDispatcherRule
 import com.archivestream.tv.ui.components.calculateRetroVolumeBars
 import com.archivestream.tv.ui.components.calculateRetroVolumePercent
@@ -140,7 +141,7 @@ class SettingsViewModelTest {
             override suspend fun fetchLatestRelease(): Result<AppReleaseInfo?> = Result.success(null)
         }
 
-        val vm = SettingsViewModel(fakePrefs, fakeFavorites, fakeRss, fakeRemote, fakeUpdateRepo)
+        val vm = SettingsViewModel(fakePrefs, fakeFavorites, fakeRss, fakeRemote, fakeUpdateRepo, FakeUserListsRepository())
         vm.selectTheme(AppTheme.WIN95)
         vm.selectSplashStyle(SplashStyle.BRAND_SMPTE)
         vm.selectAppLanguage(AppLanguage.PORTUGUESE)
@@ -353,6 +354,6 @@ class SettingsViewModelTest {
             override fun stopServer() = Unit
             override fun regenerateToken() = Unit
         }
-        return SettingsViewModel(fakePrefs, fakeFavorites, fakeRss, fakeRemote, updateRepository)
+        return SettingsViewModel(fakePrefs, fakeFavorites, fakeRss, fakeRemote, updateRepository, FakeUserListsRepository())
     }
 }

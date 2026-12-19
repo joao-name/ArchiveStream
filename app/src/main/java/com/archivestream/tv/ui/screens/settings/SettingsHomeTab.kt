@@ -136,6 +136,14 @@ private fun HomeVisibilityChipsGrid(
                 onClick = { viewModel.toggleFavoriteCollectionOnHome(fav) }
             )
         }
+
+        uiState.archiveLists.forEach { list ->
+            HomeVisibilityToggleButton(
+                label = stringResource(R.string.settings_home_ia_list, list.name),
+                visible = list.homeRailKey !in uiState.preferences.hiddenHomeCollectionIds,
+                onClick = { viewModel.toggleArchiveListOnHome(list) }
+            )
+        }
     }
 }
 

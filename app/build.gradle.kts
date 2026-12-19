@@ -14,11 +14,12 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.archivestream.tv"
+        // Own app id so ArchTV installs next to the original ArchiveStream.
+        applicationId = "com.theinfamousfx.archtv"
         minSdk = 26
         targetSdk = 35
-        versionCode = 63
-        versionName = "6.1.0"
+        versionCode = 64
+        versionName = "6.2.0"
         resourceConfigurations += listOf("en", "pt")
     }
 

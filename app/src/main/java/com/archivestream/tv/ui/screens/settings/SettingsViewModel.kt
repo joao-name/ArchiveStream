@@ -10,6 +10,7 @@ import com.archivestream.tv.domain.model.ApkDownloadEvent
 import com.archivestream.tv.domain.model.AppLanguage
 import com.archivestream.tv.domain.model.AppReleaseInfo
 import com.archivestream.tv.domain.model.AppTheme
+import com.archivestream.tv.domain.model.ArchiveUserList
 import com.archivestream.tv.domain.model.AppUpdateErrorReason
 import com.archivestream.tv.domain.model.AppUpdateState
 import com.archivestream.tv.domain.model.FavoriteCollection
@@ -24,6 +25,7 @@ import com.archivestream.tv.domain.repository.AppUpdateRepository
 import com.archivestream.tv.domain.repository.FavoritesRepository
 import com.archivestream.tv.domain.repository.PreferencesRepository
 import com.archivestream.tv.domain.repository.RssChannelRepository
+import com.archivestream.tv.domain.repository.UserListsRepository
 import com.archivestream.tv.ui.screens.home.HomeViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.io.IOException
@@ -33,6 +35,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -46,6 +50,7 @@ data class SettingsUiState(
     val preferences: UserPreferences = UserPreferences(),
     val favoriteCollections: List<FavoriteCollection> = emptyList(),
     val rssChannels: List<RssChannel> = emptyList(),
+    val archiveLists: List<ArchiveUserList> = emptyList(),
     val remoteServerState: RemoteServerState = RemoteServerState(),
     val updateState: AppUpdateState = AppUpdateState.Idle,
     val usernameDraft: String = "",
@@ -91,6 +96,15 @@ data class SettingsUiState(
                         sourceBadge = "FAV · COL"
                     )
                 }
+            val lists = archiveLists
+                .filterNot { it.homeRailKey in preferences.hiddenHomeCollectionIds }
+                .map { list ->
+                    OrderedHomeRailOption(
+                        railKey = list.homeRailKey,
+                        title = list.name,
+                        sourceBadge = "IA · LIST"
+                    )
+                }
             val rss = rssChannels.map { channel ->
                 OrderedHomeRailOption(
                     railKey = "rss_${channel.id}",
@@ -98,7 +112,7 @@ data class SettingsUiState(
                     sourceBadge = "RSS"
                 )
             }
-            return sortHomeRailsByOrder(curated + favoriteItems + pinned + rss, preferences.homeRailOrder) { it.railKey }
+            return sortHomeRailsByOrder(curated + favoriteItems + pinned + lists + rss, preferences.homeRailOrder) { it.railKey }
         }
 }
 
@@ -108,7 +122,8 @@ class SettingsViewModel @Inject constructor(
     private val favoritesRepository: FavoritesRepository,
     private val rssChannelRepository: RssChannelRepository,
     private val remoteControlController: RemoteControlController,
-    private val appUpdateRepository: AppUpdateRepository
+    private val appUpdateRepository: AppUpdateRepository,
+    private val userListsRepository: UserListsRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SettingsUiState())
@@ -125,6 +140,17 @@ class SettingsViewModel @Inject constructor(
                     )
                 }
             }
+        }
+        viewModelScope.launch {
+            userListsRepository.cachedLists.collectLatest { lists ->
+                _uiState.update { it.copy(archiveLists = lists) }
+            }
+        }
+        viewModelScope.launch {
+            preferencesRepository.userPreferences
+                .map { it.iaUsername }
+                .distinctUntilChanged()
+                .collectLatest { username -> userListsRepository.fetchPublicLists(username) }
         }
         viewModelScope.launch {
             favoritesRepository.observeFavoriteCollections().collectLatest { collections ->
@@ -342,6 +368,10 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             preferencesRepository.setSplashStyle(style)
         }
+    }
+
+    fun toggleArchiveListOnHome(list: ArchiveUserList) {
+        toggleCuratedHomeCollection(list.homeRailKey)
     }
 
     fun toggleCuratedHomeCollection(collectionId: String) {

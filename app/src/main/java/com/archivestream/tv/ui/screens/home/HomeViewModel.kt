@@ -3,6 +3,7 @@ package com.archivestream.tv.ui.screens.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.archivestream.tv.domain.model.ArchiveMediaSummary
+import com.archivestream.tv.domain.model.ArchiveUserList
 import com.archivestream.tv.domain.model.CuratedCollectionSpec
 import com.archivestream.tv.domain.model.FavoriteCollection
 import com.archivestream.tv.domain.model.PlaybackHistoryItem
@@ -13,6 +14,7 @@ import com.archivestream.tv.domain.repository.FavoritesRepository
 import com.archivestream.tv.domain.repository.PlaybackHistoryRepository
 import com.archivestream.tv.domain.repository.PreferencesRepository
 import com.archivestream.tv.domain.repository.RssChannelRepository
+import com.archivestream.tv.domain.repository.UserListsRepository
 import com.archivestream.tv.domain.util.isPortugueseLocale
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -36,7 +38,9 @@ data class HomeRailState(
     val isRss: Boolean,
     val isPinnedFavoriteCollection: Boolean = false,
     val isFavoriteItemsRail: Boolean = false,
+    val isArchiveListRail: Boolean = false,
     val collectionId: String? = null,
+    val archiveList: ArchiveUserList? = null,
     val rssChannel: RssChannel? = null,
     val items: List<ArchiveMediaSummary> = emptyList(),
     val isLoading: Boolean = true,
@@ -60,7 +64,8 @@ class HomeViewModel @Inject constructor(
     private val rssChannelRepository: RssChannelRepository,
     private val favoritesRepository: FavoritesRepository,
     private val preferencesRepository: PreferencesRepository,
-    private val playbackHistoryRepository: PlaybackHistoryRepository
+    private val playbackHistoryRepository: PlaybackHistoryRepository,
+    private val userListsRepository: UserListsRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeUiState())
@@ -74,6 +79,9 @@ class HomeViewModel @Inject constructor(
     private var pinnedCollections: List<FavoriteCollection> = emptyList()
     private var publicFavoritesUsername: String = ""
     private var showPublicFavoritesOnHome: Boolean = true
+    private var archiveListsJob: Job? = null
+    private var archiveListsUsername: String = ""
+    private var hiddenArchiveListKeys: Set<String> = emptySet()
 
     init {
         observeContinueWatching()
@@ -82,6 +90,7 @@ class HomeViewModel @Inject constructor(
         observeLocalFavoritesRail()
         observePublicFavoritesRail()
         observePinnedFavoriteCollections()
+        observeArchiveListRails()
         observeRssChannels()
     }
 
@@ -137,6 +146,7 @@ class HomeViewModel @Inject constructor(
         if (showPublicFavoritesOnHome && publicFavoritesUsername.isNotBlank()) {
             loadPublicFavoritesRail(publicFavoritesUsername)
         }
+        loadArchiveListRails(archiveListsUsername, hiddenArchiveListKeys)
     }
 
     fun retryRail(railKey: String) {
@@ -149,7 +159,10 @@ class HomeViewModel @Inject constructor(
             )
         }
         viewModelScope.launch {
-            if (railKey == RAIL_KEY_PUBLIC_FAVORITES && publicFavoritesUsername.isNotBlank()) {
+            if (target.archiveList != null) {
+                val res = userListsRepository.getListItems(target.archiveList, page = 1, rows = PAGE_SIZE)
+                applyArchiveListPage(railKey, target.archiveList, page = 1, result = res)
+            } else if (railKey == RAIL_KEY_PUBLIC_FAVORITES && publicFavoritesUsername.isNotBlank()) {
                 val res = favoritesRepository.getPublicUserFavorites(publicFavoritesUsername)
                 updateSingleRail(railKey, res, page = 1, isRss = true)
             } else if (target.isRss && target.rssChannel != null) {
@@ -308,10 +321,11 @@ class HomeViewModel @Inject constructor(
         _uiState.update { prev ->
             val existingFavorites = prev.rails.filter { it.isFavoriteItemsRail }
             val existingPinned = prev.rails.filter { it.isPinnedFavoriteCollection }
+            val existingLists = prev.rails.filter { it.isArchiveListRail }
             val existingRss = prev.rails.filter { it.isRss }
             prev.copy(
                 rails = sortHomeRailsByOrder(
-                    initialCurated + existingFavorites + existingPinned + existingRss,
+                    initialCurated + existingFavorites + existingPinned + existingLists + existingRss,
                     homeRailOrder
                 ) { it.railKey },
                 isInitialLoading = visibleSpecs.isNotEmpty(),
@@ -386,11 +400,12 @@ class HomeViewModel @Inject constructor(
         }
 
         _uiState.update { state ->
-            val curated = state.rails.filter { !it.isRss && !it.isPinnedFavoriteCollection && !it.isFavoriteItemsRail }
+            val curated = state.rails.filter { it.isCuratedRail() }
             val favorites = state.rails.filter { it.isFavoriteItemsRail }
+            val lists = state.rails.filter { it.isArchiveListRail }
             val rss = state.rails.filter { it.isRss }
             state.copy(
-                rails = sortHomeRailsByOrder(curated + favorites + placeholders + rss, homeRailOrder) { it.railKey }
+                rails = sortHomeRailsByOrder(curated + favorites + placeholders + lists + rss, homeRailOrder) { it.railKey }
             )
         }
 
@@ -410,6 +425,116 @@ class HomeViewModel @Inject constructor(
             }
         }
     }
+
+    private fun observeArchiveListRails() {
+        viewModelScope.launch {
+            preferencesRepository.userPreferences
+                .map { prefs ->
+                    prefs.iaUsername to prefs.hiddenHomeCollectionIds
+                        .filter { it.startsWith(ArchiveUserList.HOME_RAIL_KEY_PREFIX) }
+                        .toSet()
+                }
+                .distinctUntilChanged()
+                .collectLatest { (username, hiddenKeys) ->
+                    archiveListsUsername = username
+                    hiddenArchiveListKeys = hiddenKeys
+                    loadArchiveListRails(username, hiddenKeys)
+                }
+        }
+    }
+
+    private fun loadArchiveListRails(username: String, hiddenKeys: Set<String>) {
+        archiveListsJob?.cancel()
+        if (username.isBlank()) {
+            replaceArchiveListRails(emptyList())
+            return
+        }
+        archiveListsJob = viewModelScope.launch {
+            val result = userListsRepository.fetchPublicLists(username)
+            // Keep the rails already on screen when archive.org is unreachable.
+            val lists = result.getOrNull() ?: return@launch
+            val visible = lists.filterNot { it.homeRailKey in hiddenKeys }
+            replaceArchiveListRails(visible.map { it.toPlaceholderRail() })
+            visible.forEach { list ->
+                launch {
+                    val res = userListsRepository.getListItems(list, page = 1, rows = PAGE_SIZE)
+                    applyArchiveListPage(list.homeRailKey, list, page = 1, result = res)
+                }
+            }
+        }
+    }
+
+    private fun replaceArchiveListRails(listRails: List<HomeRailState>) {
+        _uiState.update { state ->
+            val others = state.rails.filterNot { it.isArchiveListRail }
+            state.copy(rails = sortHomeRailsByOrder(others + listRails, homeRailOrder) { it.railKey })
+        }
+    }
+
+    private fun loadNextArchiveListPage(rail: HomeRailState, list: ArchiveUserList) {
+        val nextPage = rail.currentPage + 1
+        markRailLoadingMore(rail.railKey)
+        viewModelScope.launch {
+            val res = userListsRepository.getListItems(list, page = nextPage, rows = PAGE_SIZE)
+            applyArchiveListPage(rail.railKey, list, page = nextPage, result = res)
+        }
+    }
+
+    /**
+     * Applies one page of a list rail. Items that are gone from archive.org or not playable are
+     * dropped by the repository, so the end is reached when the list's identifiers run out, not
+     * when a page comes back short.
+     */
+    private fun applyArchiveListPage(
+        railKey: String,
+        list: ArchiveUserList,
+        page: Int,
+        result: Result<List<ArchiveMediaSummary>>
+    ) {
+        val added = result.getOrNull().orEmpty()
+        val isLastPage = page * PAGE_SIZE >= list.identifiers.size
+        _uiState.update { state ->
+            state.copy(
+                rails = state.rails.map { rail ->
+                    if (rail.railKey != railKey) rail else rail.withArchiveListPage(page, added, result.isSuccess, isLastPage)
+                },
+                focusedItem = state.focusedItem ?: added.firstOrNull()
+            )
+        }
+    }
+
+    private fun HomeRailState.withArchiveListPage(
+        page: Int,
+        added: List<ArchiveMediaSummary>,
+        succeeded: Boolean,
+        isLastPage: Boolean
+    ): HomeRailState {
+        val baseItems = if (page == 1) emptyList() else items
+        return copy(
+            items = (baseItems + added).distinctBy { it.identifier },
+            isLoading = false,
+            isLoadingMore = false,
+            currentPage = if (succeeded) page else currentPage,
+            endReached = succeeded && isLastPage,
+            hasError = !succeeded && page == 1
+        )
+    }
+
+    private fun ArchiveUserList.toPlaceholderRail(): HomeRailState {
+        val existing = _uiState.value.rails.firstOrNull { it.railKey == homeRailKey }
+        return existing?.copy(title = name, archiveList = this) ?: HomeRailState(
+            railKey = homeRailKey,
+            title = name,
+            badge = "IA · LIST",
+            isRss = false,
+            isArchiveListRail = true,
+            archiveList = this,
+            isLoading = true
+        )
+    }
+
+    private fun HomeRailState.isCuratedRail(): Boolean =
+        !isRss && !isPinnedFavoriteCollection && !isFavoriteItemsRail && !isArchiveListRail
 
     private fun observeRssChannels() {
         viewModelScope.launch {
@@ -459,6 +584,10 @@ class HomeViewModel @Inject constructor(
     }
 
     private fun loadNextPage(rail: HomeRailState) {
+        if (rail.archiveList != null) {
+            loadNextArchiveListPage(rail, rail.archiveList)
+            return
+        }
         val collectionId = rail.collectionId ?: return
         val nextPage = rail.currentPage + 1
         markRailLoadingMore(rail.railKey)

@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.archivestream.tv.R
+import com.archivestream.tv.domain.model.ArchiveUserList
 import com.archivestream.tv.ui.screens.home.HomeViewModel
 
 private val CURATED_TITLE_RES_BY_ID: Map<String, Int> = mapOf(
@@ -63,6 +64,7 @@ internal fun resolveLocalizedRailBadge(railKey: String, fallbackBadge: String): 
     railKey == HomeViewModel.RAIL_KEY_LOCAL_FAVORITES -> stringResource(R.string.home_badge_favorites)
     railKey == HomeViewModel.RAIL_KEY_PUBLIC_FAVORITES -> stringResource(R.string.home_badge_ia_fav)
     railKey.startsWith("favcol_") -> stringResource(R.string.home_badge_fav_col)
+    railKey.startsWith(ArchiveUserList.HOME_RAIL_KEY_PREFIX) -> stringResource(R.string.home_badge_ia_list)
     railKey.startsWith("curated_") -> {
         val id = railKey.removePrefix("curated_")
         CURATED_BADGE_RES_BY_ID[id]?.let { stringResource(it) } ?: fallbackBadge

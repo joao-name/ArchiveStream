@@ -21,6 +21,7 @@ import com.archivestream.tv.data.repository.CatalogRepositoryImpl
 import com.archivestream.tv.data.repository.FavoritesRepositoryImpl
 import com.archivestream.tv.data.repository.PlaybackHistoryRepositoryImpl
 import com.archivestream.tv.data.repository.RssChannelRepositoryImpl
+import com.archivestream.tv.data.repository.UserListsRepositoryImpl
 import com.archivestream.tv.domain.repository.AppUpdateRepository
 import com.archivestream.tv.domain.repository.BackupRepository
 import com.archivestream.tv.domain.repository.CatalogRepository
@@ -28,6 +29,7 @@ import com.archivestream.tv.domain.repository.FavoritesRepository
 import com.archivestream.tv.domain.repository.PlaybackHistoryRepository
 import com.archivestream.tv.domain.repository.PreferencesRepository
 import com.archivestream.tv.domain.repository.RssChannelRepository
+import com.archivestream.tv.domain.repository.UserListsRepository
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -149,6 +151,10 @@ abstract class RepositoryBindingModule {
     @Binds
     @Singleton
     abstract fun bindCatalogRepository(impl: CatalogRepositoryImpl): CatalogRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindUserListsRepository(impl: UserListsRepositoryImpl): UserListsRepository
 
     @Binds
     @Singleton

@@ -6,6 +6,17 @@ Todas as mudanças notáveis do **ArchiveStream (Android TV / Google TV)** são 
 
 ---
 
+## [6.2.0] - 2026-12-19
+
+### Adicionado
+- **Listas públicas do archive.org como trilhos da Home (`UserListsRepository`, `HomeViewModel`, `SettingsHomeTab`):**
+  - Lê as listas públicas da conta configurada em `services/users/@{username}/lists` e mostra cada uma como um trilho `IA · LISTA`, na ordem da lista no archive.org, com paginação de 20 itens.
+  - Os itens são resolvidos em lote por `advancedsearch.php` (`identifier:(...)`); itens removidos ou não reproduzíveis (textos, imagens) ficam de fora.
+  - Cada lista pode ser ocultada da Home e reordenada em Configurações › Home.
+- **Fork ArchTV:** `applicationId` `com.theinfamousfx.archtv` (instala ao lado do ArchiveStream), nome `ArchTV`, atualizador apontando para `theinfamousfx/ArchTV` e workflow do GitHub Actions que roda os testes e gera o APK de debug.
+
+---
+
 ## [6.1.0] - 2026-12-07
 
 ### Adicionado

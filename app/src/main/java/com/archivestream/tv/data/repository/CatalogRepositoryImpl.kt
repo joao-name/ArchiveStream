@@ -111,6 +111,37 @@ class CatalogRepositoryImpl @Inject constructor(
         }
     }
 
+    override suspend fun getItemsByIdentifiers(
+        identifiers: List<String>,
+        displayLabel: String
+    ): Result<List<ArchiveMediaSummary>> = withContext(Dispatchers.IO) {
+        runCatching {
+            fetchItemsByIdentifiers(identifiers, displayLabel)
+        }
+    }
+
+    private suspend fun fetchItemsByIdentifiers(
+        identifiers: List<String>,
+        displayLabel: String
+    ): List<ArchiveMediaSummary> {
+        val requested = identifiers
+            .map { it.trim() }
+            .filter { SAFE_IDENTIFIER.matches(it) }
+            .distinct()
+        if (requested.isEmpty()) return emptyList()
+
+        val idClause = requested.joinToString(" OR ") { "\"$it\"" }
+        val response = service.searchMovies(
+            query = "identifier:($idClause) AND $PLAYABLE_OR_COLLECTION_MEDIATYPES",
+            rows = requested.size,
+            page = 1
+        )
+        val byId = response.response.docs
+            .filter { it.identifier.isNotBlank() }
+            .associateBy { it.identifier.trim() }
+        return requested.mapNotNull { id -> byId[id]?.toSummary(fallbackCollection = displayLabel) }
+    }
+
     private suspend fun fetchCollectionItems(
         collectionId: String,
         displayLabel: String,
@@ -642,5 +673,7 @@ class CatalogRepositoryImpl @Inject constructor(
     private companion object {
         const val CACHE_TTL_MS = 24L * 60L * 60L * 1000L
         const val MAX_CACHE_JSON_CHARS = 1_000_000
+        const val PLAYABLE_OR_COLLECTION_MEDIATYPES = "mediatype:(movies OR audio OR etree OR collection)"
+        val SAFE_IDENTIFIER = Regex("^[A-Za-z0-9._-]{1,200}$")
     }
 }

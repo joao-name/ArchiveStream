@@ -593,6 +593,26 @@ data class FavoriteCollection(
     val showOnHome: Boolean
 )
 
+/**
+ * A public list from an archive.org account ("Lists" tab of `archive.org/details/@username`).
+ * [identifiers] keeps the order the list has on archive.org, without duplicates.
+ */
+data class ArchiveUserList(
+    val id: Long,
+    val username: String,
+    val name: String,
+    val description: String,
+    val identifiers: List<String>
+) {
+    val homeRailKey: String get() = homeRailKeyFor(id)
+
+    companion object {
+        const val HOME_RAIL_KEY_PREFIX = "ialist_"
+
+        fun homeRailKeyFor(listId: Long): String = "$HOME_RAIL_KEY_PREFIX$listId"
+    }
+}
+
 data class RssChannel(
     val id: Long,
     val title: String,

@@ -4,6 +4,7 @@ import com.archivestream.tv.domain.model.AppLanguage
 import com.archivestream.tv.domain.model.AppTheme
 import com.archivestream.tv.domain.model.ArchiveMediaDetails
 import com.archivestream.tv.domain.model.ArchiveMediaSummary
+import com.archivestream.tv.domain.model.ArchiveUserList
 import com.archivestream.tv.domain.model.BackupImportMode
 import com.archivestream.tv.domain.model.BackupImportSummary
 import com.archivestream.tv.domain.model.FavoriteCollection
@@ -19,6 +20,7 @@ import com.archivestream.tv.domain.model.SubtitlePreference
 import com.archivestream.tv.domain.model.UserPreferences
 import com.archivestream.tv.domain.model.YearRange
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.StateFlow
 
 interface CatalogRepository {
     suspend fun getCollectionItems(
@@ -63,6 +65,29 @@ interface CatalogRepository {
         page: Int = 1,
         rows: Int = 24
     ): Result<List<ArchiveMediaSummary>> = Result.success(emptyList())
+
+    /**
+     * Looks up items by identifier and returns them in the order given. Identifiers that no longer
+     * exist, or are not playable media (texts, images...), are left out.
+     */
+    suspend fun getItemsByIdentifiers(
+        identifiers: List<String>,
+        displayLabel: String
+    ): Result<List<ArchiveMediaSummary>> = Result.success(emptyList())
+}
+
+/** Public lists of an archive.org account, read-only (archive.org has no public write API for them). */
+interface UserListsRepository {
+    /** Last lists fetched for the current username, shared by Home and Settings. */
+    val cachedLists: StateFlow<List<ArchiveUserList>>
+
+    suspend fun fetchPublicLists(username: String): Result<List<ArchiveUserList>>
+
+    suspend fun getListItems(
+        list: ArchiveUserList,
+        page: Int = 1,
+        rows: Int = 20
+    ): Result<List<ArchiveMediaSummary>>
 }
 
 interface FavoritesRepository {

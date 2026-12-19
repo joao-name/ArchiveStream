@@ -16,6 +16,7 @@ import com.archivestream.tv.domain.repository.FavoritesRepository
 import com.archivestream.tv.domain.repository.PlaybackHistoryRepository
 import com.archivestream.tv.domain.repository.PreferencesRepository
 import com.archivestream.tv.domain.repository.RssChannelRepository
+import com.archivestream.tv.testing.FakeUserListsRepository
 import com.archivestream.tv.testing.MainDispatcherRule
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -178,7 +179,7 @@ class HomeViewModelTest {
             override suspend fun clearAll() = Unit
         }
 
-        val vm = HomeViewModel(fakeCatalog, fakeRss, fakeFavorites, fakePrefs, fakeHistory)
+        val vm = HomeViewModel(fakeCatalog, fakeRss, fakeFavorites, fakePrefs, fakeHistory, FakeUserListsRepository())
         val state = vm.uiState.value
 
         // 14 curated - 2 hidden + 1 pinned favorite collection + 1 rss = 14 rails
@@ -301,7 +302,7 @@ class HomeViewModelTest {
             override suspend fun clearAll() = Unit
         }
 
-        val vm = HomeViewModel(fakeCatalog, fakeRss, fakeFavorites, fakePrefs, fakeHistory)
+        val vm = HomeViewModel(fakeCatalog, fakeRss, fakeFavorites, fakePrefs, fakeHistory, FakeUserListsRepository())
         val rails = vm.uiState.value.rails
 
         assertEquals(2, rails.size)
@@ -499,7 +500,7 @@ class HomeViewModelTest {
             override suspend fun clearAll() = Unit
         }
 
-        val vm = HomeViewModel(fakeCatalog, fakeRss, fakeFavorites, fakePrefs, fakeHistory)
+        val vm = HomeViewModel(fakeCatalog, fakeRss, fakeFavorites, fakePrefs, fakeHistory, FakeUserListsRepository())
         advanceUntilIdle()
 
         val midState = vm.uiState.value

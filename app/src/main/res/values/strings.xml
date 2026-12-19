@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ArchiveStream</string>
+    <string name="app_name">ArchTV</string>
 
     <!-- Side Navigation -->
     <string name="nav_home">Home</string>
@@ -58,6 +58,7 @@
     <string name="home_badge_favorites">FAVORITES</string>
     <string name="home_badge_ia_fav">IA · FAV</string>
     <string name="home_badge_fav_col">FAV · COL</string>
+    <string name="home_badge_ia_list">IA · LIST</string>
 
     <!-- Details -->
     <string name="action_back">Back</string>
@@ -172,6 +173,7 @@
     <string name="settings_home_section">Customize Home Screen (Categories, Favorites &amp; Collections)</string>
     <string name="settings_home_hint">Choose which categories, favorite lists, and collections appear as sections on your Home screen.</string>
     <string name="settings_home_favorites_local">My Favorites (Saved on this TV)</string>
+    <string name="settings_home_ia_list">List: %1$s</string>
     <string name="settings_home_favorites_ia">Favorites of @%1$s</string>
     <string name="settings_home_visible">Visible on Home</string>
     <string name="settings_home_hidden">Hidden from Home</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ArchiveStream</string>
+    <string name="app_name">ArchTV</string>
 
     <!-- Navegação Lateral -->
     <string name="nav_home">Início</string>
@@ -58,6 +58,7 @@
     <string name="home_badge_favorites">FAVORITOS</string>
     <string name="home_badge_ia_fav">IA · FAV</string>
     <string name="home_badge_fav_col">FAV · COL</string>
+    <string name="home_badge_ia_list">IA · LISTA</string>
 
     <!-- Detalhes -->
     <string name="action_back">Voltar</string>
@@ -172,6 +173,7 @@
     <string name="settings_home_section">Personalizar Tela Inicial (Categorias, Favoritos e Coleções)</string>
     <string name="settings_home_hint">Escolha quais categorias, listas de favoritos e coleções aparecem como seções na sua Tela Inicial.</string>
     <string name="settings_home_favorites_local">Meus Favoritos (Salvos nesta TV)</string>
+    <string name="settings_home_ia_list">Lista: %1$s</string>
     <string name="settings_home_favorites_ia">Favoritos de @%1$s</string>
     <string name="settings_home_visible">Visível no Início</string>
     <string name="settings_home_hidden">Oculto no Início</string>
